@@ -95,9 +95,10 @@ def run_hatari(
         shutil.rmtree(hd)
     hd.mkdir(parents=True)
     shutil.copy(prg, hd / "ZELDAST.PRG")
-    # The program's data files (INTRO.DAT, LEVEL*.DAT) come from the same build as the PRG and sit beside it, as on a disk.
+    # The program's data files (INTRO.DAT, LEVEL*.DAT) come from the same build as the PRG, in the folder DATA beside it, as on the disk.
+    (hd / "DATA").mkdir()
     for data in sorted((prg.parent / "generated").glob("*.DAT")):
-        shutil.copy(data, hd / data.name)
+        shutil.copy(data, hd / "DATA" / data.name)
     for name, source in HD_FILES:
         shutil.copy(source, hd / name)
 

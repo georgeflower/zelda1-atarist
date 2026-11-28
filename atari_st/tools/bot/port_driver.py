@@ -47,8 +47,9 @@ class Port:
             shutil.rmtree(hd)
         hd.mkdir()
         shutil.copy(prg, hd / "ZELDAST.PRG")
+        (hd / "DATA").mkdir()
         for data in sorted((prg.parent / "generated").glob("*.DAT")):
-            shutil.copy(data, hd / data.name)
+            shutil.copy(data, hd / "DATA" / data.name)
         for name, path in (hd_files or {}).items():
             shutil.copy(path, hd / name)
         self.ram = work / "ram.bin"

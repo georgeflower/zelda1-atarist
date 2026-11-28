@@ -5,7 +5,7 @@ GENERATED_DIR := $(BUILD_DIR)/generated
 # asset step: the stamp is rewritten only when they change, which makes make
 # regenerate the assets exactly then (in either direction, also back to default).
 DEV_STAMP := $(BUILD_DIR)/dev_start.stamp
-.DEFAULT_GOAL := all
+.DEFAULT_GOAL := disk
 .PHONY: FORCE_DEV_STAMP
 FORCE_DEV_STAMP:
 
@@ -69,7 +69,7 @@ MUSIC_ROM := $(wildcard $(ROOT_DIR)/ext/Original.nes)
 MUSIC_PACKED := $(GENERATED_DIR)/music_bank.bin $(GENERATED_DIR)/music_drum_table.bin \
 	$(GENERATED_DIR)/music_ids.inc
 
-.PHONY: all assets check clean run screenshot golden-update dist disk
+.PHONY: all assets check clean run screenshot golden-update disk
 
 all: $(PRG)
 
@@ -107,12 +107,12 @@ $(MUSIC_PACKED) &: $(TOOLS_DIR)/music_pack.py $(TOOLS_DIR)/nes_music_rip.py $(MU
 
 # NTSC=1 changes the assembler flags: a stamp of the setting makes switching it reassemble.
 SPEED_STAMP := $(BUILD_DIR)/speed.stamp
-# dist and disk build everything first, so `make dist NTSC=1` alone is enough; without NTSC=1 they rebuild the PAL
+# The disk (plain `make`) builds everything first, so `make NTSC=1` alone is enough; without NTSC=1 it rebuilds the PAL
 # version (music included) over an NTSC build. Say so before it happens.
-ifneq ($(filter dist disk,$(MAKECMDGOALS)),)
+ifneq ($(filter disk,$(or $(MAKECMDGOALS),disk)),)
 ifneq ($(NTSC),1)
 ifeq ($(shell cat $(SPEED_STAMP) 2>/dev/null),NTSC=1)
-$(warning The last build was NTSC=1: this one is the PAL version. For the NTSC one: make $(filter dist disk,$(MAKECMDGOALS)) NTSC=1)
+$(warning The last build was NTSC=1: this one is the PAL version. For the NTSC one: make NTSC=1)
 endif
 endif
 endif
@@ -136,18 +136,11 @@ $(BIN): $(ELF)
 $(PRG): $(BIN) $(TOOLS_DIR)/make_prg.py
 	$(PYTHON) $(TOOLS_DIR)/make_prg.py $< $@
 
-# The folder to run from: the PRG and the dungeons' files it reads, side by side.
-DIST_DIR := $(BUILD_DIR)/dist
-dist: all
-	@mkdir -p $(DIST_DIR)
-	cp $(PRG) $(DIST_DIR)/
-	cp $(addprefix $(GENERATED_DIR)/,$(DATA_FILES)) $(DIST_DIR)/
-	cp CONTROLS.TXT $(DIST_DIR)/
-
-# A 720 KB floppy image with the game on it, for a real drive, a Gotek or an emulator (the 18 files and the PRG fit with room to spare).
+# What `make` makes: a 720 KB floppy image with the game on it, for a real drive, a Gotek or an emulator. ZELDAST.PRG and
+# CONTROLS.TXT in the root, the data files (INTRO.DAT and the 18 LEVEL*.DAT) in the folder DATA, where the game reads them.
 DISK := $(BUILD_DIR)/ZELDA.st
 disk: all
-	$(PYTHON) tools/make_disk.py $(DISK) $(PRG) $(addprefix $(GENERATED_DIR)/,$(DATA_FILES)) CONTROLS.TXT
+	$(PYTHON) tools/make_disk.py $(DISK) $(PRG) CONTROLS.TXT $(addprefix DATA/=$(GENERATED_DIR)/,$(DATA_FILES))
 
 check: all
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'

@@ -17,6 +17,17 @@ class DiskTests(unittest.TestCase):
         self.assertEqual(len(image), 720 * 1024)
         self.assertEqual(D.read_disk(image), dict(files))
 
+    def test_a_folder_holds_its_files(self) -> None:
+        # The game's disk: the PRG and CONTROLS.TXT in the root, the data files in DATA (more than one cluster of entries).
+        files = [("ZELDAST.PRG", b"p" * 3000), ("CONTROLS.TXT", b"keys")]
+        files += [(f"DATA/LEVEL{n}.DAT", bytes([n]) * (500 * n)) for n in range(1, 40)]
+        image = D.build_disk(files)
+        self.assertEqual(D.read_disk(image), dict(files))
+        root = (D.RESERVED + D.FATS * D.PER_FAT) * D.SECTOR
+        names = [image[root + 32 * k : root + 32 * k + 11] for k in range(1, 4)]
+        self.assertEqual(names, [b"ZELDAST PRG", b"CONTROLSTXT", b"DATA       "])
+        self.assertEqual(image[root + 3 * 32 + 11], 0x10)                      # a folder
+
     def test_the_boot_sector_describes_a_720_kb_disk(self) -> None:
         boot = D.build_disk([])[:512]
         self.assertEqual(int.from_bytes(boot[11:13], "little"), 512)      # bytes a sector

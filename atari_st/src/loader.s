@@ -49,7 +49,14 @@ level_load:
     movem.l %d0-%d5/%a0-%a4, -(%sp)
     bsr loading_show
     clr.w OFF_LOAD_KEY(%a5)             | until it is in, the buffer holds nothing
-    movea.l %a0, %a4                    | the name
+    lea OFF_LOAD_PATH(%a5), %a4         | the data files live in the folder DATA beside the PRG: DATA\ and the name
+    lea data_folder(%pc), %a1
+    movea.l %a4, %a2
+1:  move.b (%a1)+, (%a2)+
+    bne 1b
+    subq.l #1, %a2
+2:  move.b (%a0)+, (%a2)+
+    bne 2b
     move.w %d2, %d5
     clr.w -(%sp)                        | read only
     move.l %a4, -(%sp)
@@ -189,6 +196,8 @@ intro_data_load:
 
 intro_file_name:
     .asciz "INTRO.DAT"
+data_folder:
+    .asciz "DATA\\"
     .even
 
 | a0 = the name of the file that could not be used: give the machine back and say so.
@@ -216,7 +225,7 @@ data_missing:
 msg_missing:
     .asciz "\r\nZelda cannot read "
 msg_missing2:
-    .asciz ".\r\nKeep the LEVEL*.DAT files in the\r\nsame folder as ZELDAST.PRG.\r\nPress a key.\r\n"
+    .asciz ".\r\nKeep the folder DATA, with the .DAT\r\nfiles in it, beside ZELDAST.PRG.\r\nPress a key.\r\n"
     .even
 
 | Out of memory (init_buffers): the game wants its buffers (BUFFER_ALLOC) from what is left after the program is loaded. Say

@@ -12,7 +12,7 @@ I'm making this together with an AI (Claude, from Anthropic). I decide what to b
 
 The First Quest is complete: the whole overworld, all nine dungeons, Ganon, Zelda and the credits, every item, title and story, file select, death and continue, saving to `ZELDA.SAV` and the music. It has been played through from the first cave to Zelda on an Atari 520 STFM with a joystick, and Link walks, turns and goes through doors frame for frame like the original. The Second Quest is in too but has had less play, so expect bugs there. There is a short list of what is left in [`atari_st/PLAN.md`](atari_st/PLAN.md).
 
-The Second Quest starts when you make a file called ZELDA (like the original), or when you finish the game. The `.PRG` is about 270 KB; the title, story, credits and file menu data is in `INTRO.DAT` and each dungeon's data is in a file of its own (`LEVEL1.DAT` ... `LEVEL9.DAT`, and `LEVEL1Q.DAT` ... `LEVEL9Q.DAT` for the Second Quest) that the game reads when you go in, so keep them in the same folder as the `.PRG`. It fits a 512 KB ST: it needs about 390 KB free after loading and a 520 STFM has about 407 KB. If there is not enough memory it says so and exits.
+The Second Quest starts when you make a file called ZELDA (like the original), or when you finish the game. The `.PRG` is about 270 KB; the title, story, credits and file menu data is in `INTRO.DAT` and each dungeon's data is in a file of its own (`LEVEL1.DAT` ... `LEVEL9.DAT`, and `LEVEL1Q.DAT` ... `LEVEL9Q.DAT` for the Second Quest) that the game reads when you go in. They live in a folder called `DATA` next to the `.PRG`, as on the disk the build makes. It fits a 512 KB ST: it needs about 390 KB free after loading and a 520 STFM has about 407 KB. If there is not enough memory it says so and exits.
 
 ## Controls
 
@@ -26,11 +26,11 @@ The Second Quest starts when you make a file called ZELDA (like the original), o
 | `Esc` | pause: the keys, then QUIT WITHOUT SAVING, SAVE AND QUIT or BACK TO GAME (Up/Down and Return, or Esc again to go back) |
 | `T` | debug: show the room id on the ribbon, `RM-37` (`CL-xx` in a cellar); press again to hide it |
 
-A new character sees the How to play page before the first screen. The disk and the `dist` folder also carry `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
+A new character sees the How to play page before the first screen. The disk also carries `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
 
 ## Build
 
-The output is `atari_st/build/ZELDAST.PRG`. You build it on Linux, or on Windows through WSL (there is no native Windows `make` or m68k toolchain, and I have not tested one). Pick your platform below, then do the ROM steps.
+The output is `atari_st/build/ZELDA.st`, a floppy image with the game on it. You build it on Linux, or on Windows through WSL (there is no native Windows `make` or m68k toolchain, and I have not tested one). Pick your platform below, then do the ROM steps.
 
 ### What you need
 
@@ -108,25 +108,25 @@ There is no ready-made `.PRG` in the repository, since it would contain the game
    (Windows PowerShell: `Get-FileHash -Algorithm SHA1 ext\Original.nes`.) The same data can instead be given as the extracted blocks in `bin/`; the file is the easy way.
 2. Build the game:
    ```sh
-   make -C atari_st all
+   make -C atari_st
    ```
-   It reads the ROM, builds the data in `atari_st/build/generated/`, assembles, links, checks that every branch reaches its target and writes `atari_st/build/ZELDAST.PRG` (about 300 KB) and the data files `atari_st/build/generated/INTRO.DAT` and `LEVEL*.DAT` (packed, about 225 KB together). `make -C atari_st dist` copies the `.PRG` and the files into `atari_st/build/dist/`, the folder to run from. `make -C atari_st disk` makes `atari_st/build/ZELDA.st`, a 720 KB floppy image with all of them (for a real drive, a Gotek or an emulator; open the disk on the desktop and run `ZELDAST.PRG`). A rebuild only redoes what changed. `make -C atari_st clean` removes `atari_st/build`.
+   It reads the ROM, builds the data in `atari_st/build/generated/`, assembles, links, checks that every branch reaches its target and and puts it all on `atari_st/build/ZELDA.st`, a 720 KB floppy image (for a real drive, a Gotek or an emulator): `ZELDAST.PRG` (about 300 KB) and `CONTROLS.TXT` in the root, and `INTRO.DAT` and the 18 `LEVEL*.DAT` (packed, about 225 KB together) in the folder `DATA`. Open the disk on the desktop and run `ZELDAST.PRG`. (The loose files are in `atari_st/build/` and `atari_st/build/generated/` on the way.) A rebuild only redoes what changed. `make -C atari_st clean` removes `atari_st/build`.
 3. Optional, to check your work: `make -C atari_st check` runs the unit tests, verifies the generated data, checks the `.PRG` header and runs the golden frames. The golden frames need Hatari and an EmuTOS image in the `TOS` environment variable; without them they are skipped.
 
 The Makefile finds the binutils as `m68k-linux-gnu-*` (Debian, Ubuntu) or `m68k-elf-*` (Arch: the AUR package `m68k-elf-binutils`) by itself. If a tool has another name or lives somewhere else, give it to make: `make -C atari_st all TOOLCHAIN_PREFIX=m68k-none-elf- PYTHON=python`.
 
-**NTSC / 60 Hz:** with a USA ROM (*The Legend of Zelda (USA)*, PRG0 tested: SHA-1 differs from the one above, that is expected) build with `make -C atari_st all NTSC=1`. The game then switches the ST to 60 Hz, a PAL one too (and back when it ends), and the game and the music run at the speed of the NTSC NES, one step a frame (the default build plays at the PAL speed everywhere), and the music's pitches are converted with the NTSC clock. Give `NTSC=1` to every `make` (`make -C atari_st dist NTSC=1` alone builds it all). Details in [atari_st/README.md](atari_st/README.md#ntsc--60-hz-option).
+**NTSC / 60 Hz:** with a USA ROM (*The Legend of Zelda (USA)*, PRG0 tested: SHA-1 differs from the one above, that is expected) build with `make -C atari_st NTSC=1`. The game then switches the ST to 60 Hz, a PAL one too (and back when it ends), and the game and the music run at the speed of the NTSC NES, one step a frame (the default build plays at the PAL speed everywhere), and the music's pitches are converted with the NTSC clock. Give `NTSC=1` to every `make` (`make -C atari_st NTSC=1` alone builds it all). Details in [atari_st/README.md](atari_st/README.md#ntsc--60-hz-option).
 
 ### Running it
 
 You need an ST with 512 KB of RAM or more, real or in an emulator, and a TOS image for the emulator: [EmuTOS](https://emutos.sourceforge.io/) 1.4 (the 512k version) is free. Hatari is on [hatari-emu.org](https://hatari-emu.org/) (also as a Windows build) or `sudo apt-get install hatari`.
 
 ```sh
-make -C atari_st dist && mkdir -p ~/zelda-disk && cp atari_st/build/dist/* ~/zelda-disk/
-hatari --tos /path/to/etos512us.img --machine st --memsize 1 --harddrive ~/zelda-disk --auto 'C:\ZELDAST.PRG'
+make -C atari_st
+hatari --tos /path/to/etos512us.img --machine st --memsize 1 --disk-a atari_st/build/ZELDA.st
 ```
 
-The save file `ZELDA.SAV` is written to that folder. The same thing can be done from the Hatari menus (F12): set the TOS image, 1 MB of RAM (512 KB is enough too), a GEMDOS drive folder (with the `.DAT` files in it too), and double-click `ZELDAST.PRG`. On Windows give the paths in Windows form, for example `--harddrive C:\zelda-disk`.
+Open drive A on the desktop and double-click `ZELDAST.PRG`. The save file `ZELDA.SAV` is written next to it, on the disk. The same thing can be done from the Hatari menus (F12): set the TOS image, 1 MB of RAM (512 KB is enough too) and the disk in drive A. To run it from a hard disk or a GEMDOS drive folder instead, copy the disk's files over as they are: `ZELDAST.PRG` with the folder `DATA` beside it. On Windows give the paths in Windows form.
 
 `atari_st/README.md` has more on the tools, the test harness and how the build works inside. The `build.ps1` and `util.ps1` in the root belong to the original disassembly (they rebuild the NES ROM with ca65), not to the Atari ST port.
 

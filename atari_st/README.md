@@ -19,7 +19,7 @@ been played through to Zelda on an Atari 520 STFM with a joystick. The Second Qu
 
 The `.PRG` is about 270 KB. The title, the story, the credits and the file menu read their pictures from `INTRO.DAT` (packed, 13 KB, loaded when the intro starts and again after a dungeon). A dungeon's rooms, doors, tiles and the pictures of its monsters are in
 `LEVEL<n>.DAT` (`LEVEL<n>Q.DAT` for the Second Quest), packed (LZ4, 210 KB for the 18 files) and read when Link
-goes in, so those files must be next to the `.PRG` (`make dist` collects them). The game draws on the screen TOS gave the program and allocates two more, plus the level buffer, so it needs about 390 KB free after loading (a 520 STFM has about 407 KB, which is what I run it on); if there is not enough it says so and exits.
+goes in, so they must be in a folder called `DATA` next to the `.PRG` (the disk that `make` builds has them there). The game draws on the screen TOS gave the program and allocates two more, plus the level buffer, so it needs about 390 KB free after loading (a 520 STFM has about 407 KB, which is what I run it on); if there is not enough it says so and exits.
 
 How to play
 -----------
@@ -34,7 +34,7 @@ How to play
 | `Esc` | pause: the keys, then QUIT WITHOUT SAVING, SAVE AND QUIT or BACK TO GAME (Up/Down and Return, or Esc again to go back) |
 | `T` | debug: show the room id on the ribbon, `RM-37` (`CL-xx` in a cellar); press again to hide it |
 
-A new character sees the How to play page before the first screen. The disk and the `dist` folder also carry `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
+A new character sees the How to play page before the first screen. The disk also carries `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
 
 The game starts on the title screen. Press fire (Return, Ctrl, Shift or the joystick button), pick a player and make a name (type it on the keyboard, or pick the letters with the arrows and Ctrl). Call it ZELDA
 to play the Second Quest, like in the original. The game saves to `ZELDA.SAV` in the current
@@ -87,14 +87,14 @@ ROM, and how to start the game in Hatari) are in the [root README](../README.md#
 from the repository root:
 
 ```sh
-make -C atari_st all      # needs the ROM at ext/Original.nes, writes atari_st/build/ZELDAST.PRG
+make -C atari_st          # needs the ROM at ext/Original.nes, writes the floppy image atari_st/build/ZELDA.st
 make -C atari_st check    # unit tests, manifest check, PRG header check, golden frames
 ```
 
 ### NTSC / 60 Hz option
 
 ```sh
-make -C atari_st all NTSC=1      # a USA/Japan ROM, played at the speed of the NTSC NES
+make -C atari_st NTSC=1          # a USA/Japan ROM, played at the speed of the NTSC NES
 ```
 
 `NTSC=1` is for an NTSC ROM (*The Legend of Zelda (USA)*, PRG0 tested):
@@ -107,9 +107,8 @@ make -C atari_st all NTSC=1      # a USA/Japan ROM, played at the speed of the N
   on its own, `pal` or `ntsc`). With the wrong clock every note is about a semitone off.
 
 Switching `NTSC` between builds re-rips the music and reassembles by itself. So give `NTSC=1` to
-every `make` you run: `make dist` and `make disk` build everything first, and without it they
-rebuild the PAL version over the NTSC one (the Makefile warns). `make -C atari_st dist NTSC=1` on
-its own is enough. A busy overworld
+every `make` you run: without it `make` rebuilds the PAL version over the NTSC one (the Makefile
+warns). `make -C atari_st NTSC=1` on its own is enough. A busy overworld
 screen needs a little more than one 60 Hz frame now and then; the game then catches up (one
 update without drawing), so it keeps its speed and shows 30 pictures a second for a moment.
 
