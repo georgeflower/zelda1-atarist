@@ -87,6 +87,10 @@ WALK_IN_SHUT_L2 = f"250:=HP_HALVES=40,{QUIET},260:=LINK_X=0x78,260:=LINK_Y=0x5d,
 
 DEATH = "260:=DYING=1"
 
+# A whole life in one run: register a character, play, die, choose RETRY and answer YES (filesel.s's confirm).
+RETRY_AFTER_DEATH = (f"{MENU_REGISTERED},710:+return,712:-return,820:+return,822:-return,900:=DYING=1,"
+                     f"{_taps(1400, ['tab', 'tab', 'return'], 10)},1520:+down,1522:-down,1540:+return,1542:-return")
+
 INV_OW = "300:=INV_BOMBS=4,300:=B_ITEM=1,300:=INV_BOOMERANG=1,300:=INV_CANDLE=1,300:=INV_RAFT=1,300:=INV_RING=1,300:=TRIFORCE_PIECES=5"
 INV_UW = "300:=INV_MAP=1,300:=INV_COMPASS=1,300:=INV_BOMBS=3,300:=B_ITEM=1,300:=UW_FLAGS.115=32,300:=UW_FLAGS.114=32,300:=UW_FLAGS.116=32,300:=UW_FLAGS.99=32,300:=UW_FLAGS.98=32,300:=UW_FLAGS.100=32,300:=UW_FLAGS.83=32,300:=UW_FLAGS.82=32,300:=UW_FLAGS.84=32,300:=UW_FLAGS.67=32,300:=UW_FLAGS.68=32,300:=UW_FLAGS.66=32,300:=UW_FLAGS.51=32,300:=UW_FLAGS.52=32,300:=UW_FLAGS.53=32,300:=UW_FLAGS.35=32,300:=UW_FLAGS.36=32"
 
@@ -320,6 +324,10 @@ SCENES: dict[str, list[str]] = {
     "death_retry_ask": ["--room", "0x77", "--vbls", "900", "--keys", f"{DEATH},{_taps(780, ['tab', 'tab', 'return'], 10)}"],
     "death_retry_no": ["--room", "0x77", "--vbls", "960", "--keys",
                        f"{DEATH},{_taps(780, ['tab', 'tab', 'return'], 10)},{_taps(905, ['return'])}"],
+    # RETRY answered YES after a life played out (RETRY_AFTER_DEATH): death_retry writes nothing, reads the profiles out
+    # of their records again and hands the frame to the player select - as on the NES, where mode 8's choice 2 goes to
+    # the menu and the character picked there starts from the last save. The frame is that select screen.
+    "death_retried": ["--vbls", "1700", "--keys", RETRY_AFTER_DEATH],
     "death_continued": ["--room", "0x77", "--vbls", "1000", "--keys", f"{DEATH},{_taps(780, ['return'])}"],
     # Dying after a room has scrolled: every scroll swaps BG_CUR and BG_NEXT, so intro_leave has to put all three buffers back,
     # not two (the clean room and the spare one were one buffer: the old Link and monsters stayed, the rooms were wrong).

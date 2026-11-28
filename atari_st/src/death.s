@@ -527,16 +527,17 @@ death_save:
     moveq #FILE_SELECT, %d0
     bra filesel_begin
 
-| RETRY: the game as the profile has it (what was saved, the secrets found since forgotten), and Link starts again: at the
-| overworld's start, or in the first room of the dungeon he died in. No menu. A development build has no profile and
-| does what CONTINUE does.
+| RETRY (UpdateMode8ContinueQuestion_Full's @HandleActivated: choice 2 -> GameMode 0 submode 1, and UpdateMode0Demo_Sub1/2
+| from there): the game is NOT written to the disk, and play does not go on - the file menu comes back, with each
+| profile read out of its record again (submode 2 copies the save file into the menu's copy of the slots), so the death
+| he just had is not counted and the hearts are those of the last save. Choosing the character there starts from the
+| save, which is what the NES's RETRY means. A development build has no profile to go back to and does what CONTINUE does.
 death_retry:
     moveq #0, %d0
     move.b OFF_PROFILE(%a5), %d0
     lea OFF_SLOT_ACTIVE(%a5), %a0
     tst.b 0(%a0, %d0.w)
     beq death_continue
-    move.b OFF_LEVEL(%a5), -(%sp)
-    bsr save_load_game
-    move.b (%sp)+, %d0
-    bra death_restart
+    bsr save_recs_to_views              | the menu's profiles as ZELDA.SAV has them (UpdateMode0Demo_Sub2)
+    moveq #FILE_SELECT, %d0
+    bra filesel_begin

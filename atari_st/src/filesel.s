@@ -19,7 +19,9 @@
 |
 | continue       the question after a death (game mode 8, FILE_CONTINUE): CONTINUE, SAVE and RETRY with a heart beside the
 |                 choice (Select, Down and Up move it); Start or A makes the word flash for FILE_FLASH_FRAMES, then death.s
-|                 carries it out.
+|                 carries it out: CONTINUE puts Link back at the start of the level he died in, SAVE writes the profile,
+|                 RETRY writes nothing - both of them end on this select screen, as mode 8's choice 2 goes to the menu in
+|                 the ROM and mode D (the saving) ends there too.
 
     .equ INTRO_PHASE_MENU, 2              | INTRO_PHASE for the file menu: update_intro hands the frame to filesel_update
 

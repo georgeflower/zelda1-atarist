@@ -50,6 +50,10 @@ hardware.
   NES (2.4 seconds instead of 1.1; the American cartridge has the short one). The intro
   now takes as long as on the NES, so the title song plays the same stretch of its loop
   before it starts again.
+- RETRY after a death goes back to the file menu without saving, as on the NES: the
+  character you pick there starts again from your last save. Before it loaded the save
+  and put Link straight back at the start of the dungeon he died in, or of the
+  overworld, and the death he just had was counted on the menu though it was not saved.
 
 As on the NES (not changed): Level 4's gels and like-likes never drop anything; a vire
 with one of its keese killed stays away; an armos frozen by the clock cannot be hit;
