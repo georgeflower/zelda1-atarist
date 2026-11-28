@@ -326,25 +326,71 @@ scroll_to_edge:
     rts
 
 | The scroll has run its course. d0.w = 1 while he is still to walk in, 0 when the scroll may finish. In a
-| dungeon he walks 16 pixels in from the screen's edge first (mode 4: grid offset $18 counted down to the
-| limit 8), at his walking speed; LINK_AUTOWALK is $80 + the pixels left, $80 when he has done.
+| dungeon he walks in from the screen's edge first (mode 4: the grid offset counted down to the limit 8), at his
+| walking speed; LINK_AUTOWALK is $80 + the pixels left, $80 when he has done.
+| How far: InitMode_EnterRoom's @ChooseWalkDistance with EnteringRoomRelativePositions ($18/$E8, $28/$D8,
+| Z_05.asm:1649) - the door of the room he is entering, in the direction opposite his travel (GetPassedDoorType,
+| Z_05.asm:6536, reads the attributes of the room he is in: RoomId in mode 4 is already the new room). An open
+| (0), key (5) or key 2 (6) door: 16 pixels; any other type: 32 - a shutter (7), a hole a bomb made (4), a false
+| wall (2/3) or a wall (1), the ROM's own "walk farther to get out of the way of the wall or door". A wall on the
+| far side does happen: the tables have 13 doorways whose own side is passable while the neighbour's facing side
+| is a wall (all of them in the Second Quest, e.g. Level 9's $34 east door into $35, whose west side is a wall),
+| and there too the NES walks 32, which keeps Link out of the wall's tiles.
+| The 32 pixels are also what gets him out of the doorway before the shutter shuts behind him (shut_tick, rim.s).
 scroll_walk_due:
-    moveq #0, %d0
+    movem.l %d1-%d3/%a0-%a1, -(%sp)     | only d0 may be clobbered (update_scroll reads it afterwards)
     tst.b OFF_LEVEL(%a5)
-    beq 9f
-    move.b OFF_LINK_AUTOWALK(%a5), %d0
-    bne 1f
-    move.b #(0x80 + 16), OFF_LINK_AUTOWALK(%a5)
-    moveq #1, %d0
+    bne 10f
+    moveq #0, %d0                       | the overworld: no walk in at all
+    movem.l (%sp)+, %d1-%d3/%a0-%a1
     rts
-1:  cmp.b #0x80, %d0
+10: moveq #16, %d3                      | the short walk, kept for a cellar (no doors) and for a room
+    tst.b OFF_IN_CELLAR(%a5)            | the level has no record of
+    bne 12f
+    move.b OFF_UW_NEXT_MASK(%a5), %d1   | the door he comes in through, as a bit (uw_render_next)
+    moveq #0, %d2                       | d2 = its index: 0 E, 1 W, 2 S, 3 N
+11: btst %d2, %d1
+    bne 13f
+    addq.w #1, %d2
+    cmp.w #4, %d2
+    blo 11b
+    bra 12f
+13: lvtab ROOM_INDEX, %a0
+    moveq #0, %d3
+    move.b OFF_NEXT_ROOM_ID(%a5), %d3
+    move.b 0(%a0, %d3.w), %d3           | the stored room, as uw_build_map and uw_try_door look it up
+    cmpi.b #0xff, %d3
+    beq 12f
+    mulu.w #UW_DOOR_RECORD_BYTES, %d3
+    lvtab DOORS, %a1
+    adda.l %d3, %a1
+    move.b 0(%a1, %d2.w), %d3           | the door type
+    andi.l #7, %d3
+    lea entering_room_pixels(%pc), %a0
+    move.b 0(%a0, %d3.w), %d3           | 16 or 32
+12: move.b OFF_LINK_AUTOWALK(%a5), %d0
+    bne 15f
+    add.b #0x80, %d3                    | $90 for 16, $a0 for 32
+    move.b %d3, OFF_LINK_AUTOWALK(%a5)
+    moveq #1,%d0
+    movem.l (%sp)+,%d1-%d3/%a0-%a1
+    rts
+15: cmp.b #0x80, %d0
     seq %d0
     addq.b #1, %d0                  | $80: 0 (done), else 1
-    and.w #1, %d0
-9:  rts
+    and.w #1,%d0
+    movem.l (%sp)+, %d1-%d3/%a0-%a1
+    rts
+
+| EnteringRoomRelativePositions as a distance, by door type: @ChooseWalkDistance keeps the short pair of indexes
+| for types 0, 5 and 6 and adds 2 for every other type. A wall (1) costs the long walk too; that is the case of a
+| doorway whose own side is passable but where the room on the other side has a wall (see the note above).
+entering_room_pixels:
+    .byte 16, 32, 32, 32, 32, 16, 16, 32
+    .align 2
 
 | One frame of the walk in: MoveObject's four quarters of $60 on the fraction, a pixel each carry or borrow,
-| in the scroll's direction, until the 16 pixels are walked.
+| in the scroll's direction, until the pixels the door asked for are walked.
 scroll_walk:
     movem.l %d0-%d3, -(%sp)
     move.b OFF_SCROLL_DIR(%a5), %d1

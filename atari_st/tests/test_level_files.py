@@ -78,6 +78,43 @@ class MonsterSetTests(unittest.TestCase):
         self.assertLess(len("LEVEL9Q.DAT"), B.LEVEL_NAME_BYTES)
 
 
+class WalkInTests(unittest.TestCase):
+    """How far Link walks into a room he came to through a doorway (EnteringRoomRelativePositions)."""
+
+    def code_table(self) -> list[int]:
+        text = (ROOT / "src" / "linkdir.s").read_text(encoding="utf-8")
+        m = re.search(r"entering_room_pixels:\n\s*\.byte ([0-9, ]+)\n", text)
+        self.assertIsNotNone(m, "no entering_room_pixels table in linkdir.s")
+        return [int(v) for v in m.group(1).split(",")]
+
+    def test_the_distance_table_in_the_code_is_the_one_the_tools_use(self) -> None:
+        import underworld
+        self.assertEqual(self.code_table(), list(underworld.WALK_IN_PIXELS))
+
+    def test_an_open_or_key_door_walks_16_pixels_and_every_other_type_32(self) -> None:
+        import underworld
+        w = underworld.WALK_IN_PIXELS
+        self.assertEqual(len(w), 8)
+        for door_type in (underworld.DOOR_OPEN, 5, 6):
+            self.assertEqual(w[door_type], 16, f"door type {door_type}")
+        for door_type in (underworld.DOOR_WALL, 2, 3, 4, underworld.DOOR_SHUTTER):
+            self.assertEqual(w[door_type], 32, f"door type {door_type}")
+
+    @unittest.skipUnless(HAS_ROM, "needs the ROM")
+    def test_every_door_of_every_dungeon_has_a_walk_in_distance(self) -> None:
+        import underworld
+        bundle = B.load_assets(ROM_ROOT)
+        shutters = 0
+        for level in bundle.levels:
+            for types in level.door_types:
+                for door_type in types:
+                    self.assertLess(door_type, len(underworld.WALK_IN_PIXELS), f"level {level.key}: {types}")
+                    self.assertIn(underworld.WALK_IN_PIXELS[door_type], (16, 32))
+                    if door_type == underworld.DOOR_SHUTTER:
+                        shutters += 1
+        self.assertGreater(shutters, 100, "a shutter somewhere, to be walked 32 pixels into")
+
+
 @unittest.skipUnless(HAS_ROM, "needs the ROM")
 class SpawnSiteTests(unittest.TestCase):
     """The code can put down monsters no room lists; their art must be in the file of every level that can."""

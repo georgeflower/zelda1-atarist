@@ -112,9 +112,11 @@ link_clipped:
 
 | ------------------------------------------------------------------------------------------- the shutter behind Link
 | InitMode_EnterRoom and UpdateDoors: a shutter Link comes in by stands open during the scroll (uw_build_map, from
-| UW_ENTER_MASK) and shuts behind him once he is in, with the door sound. In a room already cleared the ROM shuts it all
-| the same and CheckShutters opens it again a moment later, so the port does that too (SHUT_FORCE). Called every frame of
-| play by uw_person_update; uw_commit_next starts it (SHUT_PHASE 1), uw_render_next stops it.
+| UW_ENTER_MASK) and shuts behind him once he is in - two frames into play, and not while he still stands in that
+| doorway (the 32-pixel walk in of scroll_walk_due has him out of it), with the door sound. In a room already cleared
+| the ROM shuts it all the same and CheckShutters opens it again a moment later, so the port does that too
+| (SHUT_FORCE). Called every frame of play by uw_person_update; uw_commit_next starts it (SHUT_PHASE 1),
+| uw_render_next stops it.
     .equ SHUT_WAIT, 2           | frames of play before it shuts (UpdateDoors' first frame, plus one)
     .equ SHUT_AGAIN, 24         | frames shut before a cleared room's shutter opens again
 
@@ -151,7 +153,11 @@ shut_tick:
     adda.l %d3, %a1
     cmpi.b #DOOR_SHUTTER, 0(%a1, %d2.w)
     bne 8f
-    bclr %d2, OFF_UW_ENTER_MASK(%a5)
+    tst.b OFF_LINK_DOORWAY(%a5)         | it never shuts on top of him: while he still stands in the
+    beq 16f                             | doorway he came in by, look again next frame (the 32-pixel
+    move.b #1, OFF_SHUT_T(%a5)          | walk in of scroll_walk_due has him out of it already)
+    bra 9f
+16: bclr %d2, OFF_UW_ENTER_MASK(%a5)
     uwlea OPEN, %a0
     btst %d2, 0(%a0, %d0.w)
     beq 3f

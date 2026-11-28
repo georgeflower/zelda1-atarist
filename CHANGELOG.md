@@ -32,6 +32,8 @@ hardware.
   the side, as on the NES.
 - A dungeon shutter Link walks in through stands open until he is in the room and then
   shuts behind him. In a room already cleared it shuts and opens again, as the NES does.
+  He now walks the full 32 pixels in through a shutter (16 through an open or locked
+  door), as on the NES, so it shuts behind him and not on top of him.
 - A pushed block slides without jumping back to where it started for a moment, and Link
   stays behind it instead of walking into it.
 - The key a skeleton carries no longer lies on its own spot before the skeleton appears:
