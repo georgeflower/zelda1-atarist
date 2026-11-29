@@ -515,11 +515,8 @@ class RomLevelPaletteTests(unittest.TestCase):
         cls.bundle = build_assets.load_assets(ROM_ROOT)
 
     def _true_overworld(self):
-        """The overworld's palette as the ROM has it: the shown one has its ground a little darker (OW_GROUND_ST), the dungeons' do not."""
-        shown = self.bundle.palette
-        ground = build_assets.nes_color_to_st(build_assets.OW_GROUND_NES)
-        colours = tuple(ground if c == build_assets.OW_GROUND_ST else c for c in shown.st_colors)
-        return build_assets.PaletteMap(st_colors=colours, table=shown.table)
+        """The overworld's palette, as the ROM has it."""
+        return self.bundle.palette
 
     def test_every_level_has_a_sixteen_colour_palette(self) -> None:
         self.assertEqual(len(self.bundle.level_palettes), 9)

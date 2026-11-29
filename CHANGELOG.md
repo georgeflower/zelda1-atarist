@@ -9,6 +9,10 @@ version numbers; the newest is at the top.
   CONTROLS.TXT are left in the root. If you run the game from a hard disk with the files
   of an older version, put INTRO.DAT and all the LEVEL*.DAT files in a folder DATA next
   to ZELDAST.PRG. The save file ZELDA.SAV stays where it was, next to the program.
+- The white and the magical sword have a white blade again, and the overworld's ground has
+  its own colour again, as on the NES. The grey blade and the darker ground were for a
+  monitor that showed the blade and the sand as the same colour; on a good one they were
+  never the same.
 - Building it: plain `make` now makes the floppy image and nothing else; `make dist` is
   gone.
 
