@@ -2,7 +2,8 @@ THE LEGEND OF ZELDA FOR THE ATARI ST
 ====================================
 
 Run ZELDAST.PRG. It needs 512 KB of RAM
-and the .DAT files beside it.
+and the folder DATA beside it (see
+README.TXT).
 
 CONTROLS
 --------

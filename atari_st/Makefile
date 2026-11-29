@@ -137,10 +137,10 @@ $(PRG): $(BIN) $(TOOLS_DIR)/make_prg.py
 	$(PYTHON) $(TOOLS_DIR)/make_prg.py $< $@
 
 # What `make` makes: a 720 KB floppy image with the game on it, for a real drive, a Gotek or an emulator. ZELDAST.PRG and
-# CONTROLS.TXT in the root, the data files (INTRO.DAT and the 18 LEVEL*.DAT) in the folder DATA, where the game reads them.
+# CONTROLS.TXT and README.TXT (what is on the disk, for players) in the root, the data files (INTRO.DAT and the 18 LEVEL*.DAT) in the folder DATA, where the game reads them.
 DISK := $(BUILD_DIR)/ZELDA.st
 disk: all
-	$(PYTHON) tools/make_disk.py $(DISK) $(PRG) CONTROLS.TXT $(addprefix DATA/=$(GENERATED_DIR)/,$(DATA_FILES))
+	$(PYTHON) tools/make_disk.py $(DISK) $(PRG) CONTROLS.TXT README.TXT $(addprefix DATA/=$(GENERATED_DIR)/,$(DATA_FILES))
 
 check: all
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'

@@ -28,6 +28,25 @@ The Second Quest starts when you make a file called ZELDA (like the original), o
 
 A new character sees the How to play page before the first screen. The disk also carries `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
 
+On the name screen you can type the name on the keyboard. Return moves the heart down to END, and Return again saves the new character.
+
+## What's on the disk
+
+```
+ZELDAST.PRG     the game
+CONTROLS.TXT    the keys
+README.TXT      these instructions, for the ST
+DATA\INTRO.DAT  the title, story, credits and file menu
+DATA\LEVEL1.DAT ... LEVEL9.DAT, LEVEL1Q.DAT ... LEVEL9Q.DAT
+                one file for each dungeon of both quests
+```
+
+The game reads the data files while you play, from the folder `DATA` next to `ZELDAST.PRG`, so leave the folder where it is and keep its name.
+
+- **From the floppy:** open drive A on the desktop and double-click `ZELDAST.PRG`. The game saves to `ZELDA.SAV` next to `ZELDAST.PRG`, so keep the disk writable if you want to keep your progress.
+- **From a hard disk:** copy `ZELDAST.PRG` and the whole `DATA` folder into a folder of your own, as they are on the disk (`ZELDA\ZELDAST.PRG`, `ZELDA\DATA\INTRO.DAT`, ...). `ZELDA.SAV` is made next to `ZELDAST.PRG`.
+- **Coming from an older version (before 1.05):** those had the `.DAT` files next to `ZELDAST.PRG`. If the game says it cannot find a file, make a folder `DATA` next to `ZELDAST.PRG` and move the `.DAT` files into it, or copy the new `DATA` folder from the disk. Saved games still work: leave `ZELDA.SAV` next to `ZELDAST.PRG`.
+
 ## Build
 
 The output is `atari_st/build/ZELDA.st`, a floppy image with the game on it. You build it on Linux, or on Windows through WSL (there is no native Windows `make` or m68k toolchain, and I have not tested one). Pick your platform below, then do the ROM steps.
@@ -110,7 +129,7 @@ There is no ready-made `.PRG` in the repository, since it would contain the game
    ```sh
    make -C atari_st
    ```
-   It reads the ROM, builds the data in `atari_st/build/generated/`, assembles, links, checks that every branch reaches its target and and puts it all on `atari_st/build/ZELDA.st`, a 720 KB floppy image (for a real drive, a Gotek or an emulator): `ZELDAST.PRG` (about 300 KB) and `CONTROLS.TXT` in the root, and `INTRO.DAT` and the 18 `LEVEL*.DAT` (packed, about 225 KB together) in the folder `DATA`. Open the disk on the desktop and run `ZELDAST.PRG`. (The loose files are in `atari_st/build/` and `atari_st/build/generated/` on the way.) A rebuild only redoes what changed. `make -C atari_st clean` removes `atari_st/build`.
+   It reads the ROM, builds the data in `atari_st/build/generated/`, assembles, links, checks that every branch reaches its target and puts it all on `atari_st/build/ZELDA.st`, a 720 KB floppy image (for a real drive, a Gotek or an emulator): `ZELDAST.PRG` (about 300 KB), `CONTROLS.TXT` and `README.TXT` in the root, and `INTRO.DAT` and the 18 `LEVEL*.DAT` (packed, about 225 KB together) in the folder `DATA`. Open the disk on the desktop and run `ZELDAST.PRG`. (The loose files are in `atari_st/build/` and `atari_st/build/generated/` on the way.) A rebuild only redoes what changed. `make -C atari_st clean` removes `atari_st/build`.
 3. Optional, to check your work: `make -C atari_st check` runs the unit tests, verifies the generated data, checks the `.PRG` header and runs the golden frames. The golden frames need Hatari and an EmuTOS image in the `TOS` environment variable; without them they are skipped.
 
 The Makefile finds the binutils as `m68k-linux-gnu-*` (Debian, Ubuntu) or `m68k-elf-*` (Arch: the AUR package `m68k-elf-binutils`) by itself. If a tool has another name or lives somewhere else, give it to make: `make -C atari_st all TOOLCHAIN_PREFIX=m68k-none-elf- PYTHON=python`.

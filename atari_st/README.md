@@ -34,7 +34,7 @@ How to play
 | `Esc` | pause: the keys, then QUIT WITHOUT SAVING, SAVE AND QUIT or BACK TO GAME (Up/Down and Return, or Esc again to go back) |
 | `T` | debug: show the room id on the ribbon, `RM-37` (`CL-xx` in a cellar); press again to hide it |
 
-A new character sees the How to play page before the first screen. The disk also carries `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
+A new character sees the How to play page before the first screen. The disk also carries `README.TXT` (what is on the disk and how to run it from a floppy or a hard disk) and `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).
 
 The game starts on the title screen. Press fire (Return, Ctrl, Shift or the joystick button), pick a player and make a name (type it on the keyboard, or pick the letters with the arrows and Ctrl). Call it ZELDA
 to play the Second Quest, like in the original. The game saves to `ZELDA.SAV` in the current
