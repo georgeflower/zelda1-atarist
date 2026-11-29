@@ -15,8 +15,12 @@ Inventory   Tab (Left/Right choose
             the item for Space)
 Start,      Return, Enter or Fire
 choose
-Pause,      Esc (then Return to
-save, quit  pick a line)
+Pause,      Esc: QUIT WITHOUT
+save, quit  SAVING, SAVE AND
+            QUIT, BACK TO
+            TITLE or BACK TO
+            GAME (Up/Down and
+            Return)
 Help        This list, in the game
 
 In the file menu: Return starts,
@@ -34,4 +38,7 @@ sword the fire key you used last
 
 The game is saved to ZELDA.SAV on
 the same disk, from the Esc menu or
-when Link dies.
+when Link dies. BACK TO TITLE quits
+without saving: the title screen
+comes back and the file menu shows
+the characters as the disk has them.

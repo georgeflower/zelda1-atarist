@@ -38,16 +38,38 @@ class QuitWiringTests(unittest.TestCase):
         self.assertIn("bsr quit_open", menu)
         self.assertRegex(menu, r"update_menu:[\s\S]*?OFF_EXIT_REQUESTED[\s\S]*?bsr menu_close")
 
-    def test_the_three_choices(self) -> None:
+    def test_the_four_choices(self) -> None:
         quit_source = source("quit.s")
         choices = quit_source[quit_source.index("quit_text:"):]
         lines = re.findall(r'\.asciz "([^"]+)"', choices)
-        self.assertEqual(lines[:3], ["QUIT WITHOUT SAVING", "SAVE AND QUIT", "BACK TO GAME"])
-        self.assertEqual(equ(quit_source, "QUIT_LINES"), 3)
-        for text in lines[:3]:
+        self.assertEqual(lines[:4], ["QUIT WITHOUT SAVING", "SAVE AND QUIT", "BACK TO TITLE", "BACK TO GAME"])
+        self.assertEqual(equ(quit_source, "QUIT_LINES"), 4)
+        for text in lines[:4]:
             self.assertTrue(re.fullmatch(r"[A-Z0-9 ]+", text))     # text_draw knows capitals, digits and the space
-        # SAVE AND QUIT is the middle line and saves the profile's slot
-        self.assertRegex(quit_source, r"cmp\.b #1, %d2\s+bne 5f\s+moveq #0, %d0\s+\| SAVE AND QUIT\s+move\.b OFF_PROFILE\(%a5\), %d0\s+bsr save_store_game")
+        # the lines fit the rows below the keys: 17, 19, 21, 23 on the screen's 25 rows
+        first, step = equ(quit_source, "QUIT_FIRST_ROW"), equ(quit_source, "QUIT_ROW_STEP")
+        self.assertEqual([first + step * n for n in range(4)], [17, 19, 21, 23])
+        self.assertTrue(all(first + step * n < 25 for n in range(4)))
+        self.assertTrue(all(len(text) + equ(quit_source, "QUIT_COL") <= 40 for text in lines[:4]))
+        # SAVE AND QUIT saves the profile's slot
+        self.assertRegex(quit_source, r"cmp\.b #1, %d2\s+beq 6f[\s\S]*?6:  moveq #0, %d0\s+\| SAVE AND QUIT\s+move\.b OFF_PROFILE\(%a5\), %d0\s+bsr save_store_game\s+bra quit_leave")
+
+    def test_back_to_title_is_a_quit_without_saving_to_the_title(self) -> None:
+        quit_source = source("quit.s")
+        # the line is taken by the dispatch, and nothing saves on the way
+        self.assertRegex(quit_source, r"cmp\.b #2, %d2\s+beq quit_to_title\s+\| BACK TO TITLE")
+        body = quit_source[quit_source.index("quit_to_title:"):]
+        body = body[:body.index("\n\n") if "\n\n" in body else len(body)]
+        self.assertIn("bra intro_start", body)          # the title, with INTRO.DAT and ZELDA.SAV read again
+        self.assertNotIn("save_store_game", body)       # | the line that keeps "does not save" from
+        self.assertNotIn("save_write", body)            # | being quietly added back later
+        self.assertNotIn("exit_program", body)          # and it does not end the program
+        self.assertIn("clr.b OFF_HP_HALVES(%a5)", body)  # no low-life beep on the title (music_update)
+        # the tail bra needs the registers update_quit pushed back: without them the stack creeps
+        # a frame per quit, and the program ends up in the basepage (the harness: "marker more than once")
+        pushed = r"update_quit:[\s\S]*?movem\.l %d0-%d2/%a0, -\(%sp\)"
+        popped = r"quit_to_title:[\s\S]*?movem\.l \(%sp\)\+, %d0-%d2/%a0[\s\S]*?bra intro_start"
+        self.assertRegex(quit_source, pushed + r"[\s\S]*?" + popped)
 
     def pages(self) -> dict[str, list[tuple[int, int, str]]]:
         """The two pages of quit.s: their lines as (row, column, text)."""
@@ -69,7 +91,7 @@ class QuitWiringTests(unittest.TestCase):
                 self.assertLessEqual(col + len(text), 40, text)
             cells = [(row, col + i) for row, col, text in lines for i in range(len(text))]
             self.assertEqual(len(cells), len(set(cells)), f"{label}: two lines overlap")
-        # the question's three choices start below the keys
+        # the question's four choices start below the keys
         first = equ(source("quit.s"), "QUIT_FIRST_ROW")
         self.assertLess(max(row for row, _, _ in self.pages()["quit_keys_page"]), first - 1)
 

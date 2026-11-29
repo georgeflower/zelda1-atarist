@@ -31,7 +31,7 @@ How to play
 | `Space` or `Alternate` | the item in the box marked SPACE: bombs, boomerang, candle, bow, recorder, food, potion or rod |
 | `Tab` | the inventory screen (Left/Right or the joystick choose the item for Space, `Tab` goes back) |
 | `Help` | How to play: the keys, on a page of their own (any of the fire keys, `Return` or `Help` closes it) |
-| `Esc` | pause: the keys, then QUIT WITHOUT SAVING, SAVE AND QUIT or BACK TO GAME (Up/Down and Return, or Esc again to go back) |
+| `Esc` | pause: the keys, then QUIT WITHOUT SAVING, SAVE AND QUIT, BACK TO TITLE or BACK TO GAME (Up/Down and Return, or Esc again to go back) |
 | `T` | debug: show the room id on the ribbon, `RM-37` (`CL-xx` in a cellar); press again to hide it |
 
 A new character sees the How to play page before the first screen. The disk also carries `README.TXT` (what is on the disk and how to run it from a floppy or a hard disk) and `CONTROLS.TXT`, the same list as a text file (Show it from the desktop).

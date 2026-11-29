@@ -5,10 +5,13 @@
 | no deaths). The fire button, Return, Enter, Control, Shift, Space, Help or Esc closes it.
 |
 | Esc used to leave the game at once. Now, while Link is walking about (MODE_PLAY: the overworld or a dungeon room), it
-| stops the game and shows three lines on a black screen, the way the inventory does (menu.s):
+| stops the game and shows four lines on a black screen, the way the inventory does (menu.s):
 |
 |     QUIT WITHOUT SAVING     back to TOS, the slot as the last save left it
 |     SAVE AND QUIT           the game saved as the SAVE choice of the death menu does (save_store_game), then TOS
+|     BACK TO TITLE           as QUIT WITHOUT SAVING for the game (nothing is written), but the title screen comes back
+|                             instead of the desktop: intro_start reads INTRO.DAT and ZELDA.SAV again, so the file menu's
+|                             slots are what the disk has, not what this sitting made
 |     BACK TO GAME            the room as it was (Esc does the same)
 |
 | Up and Down (or W and S, or the joystick) move the heart; Return, the keypad's Enter, Ctrl, Space or the joystick's button
@@ -25,7 +28,7 @@
     .equ QK_RETURN, 0x1c
     .equ QK_ENTER, 0x72
     .equ QK_CTRL, 0x1d
-    .equ QUIT_LINES, 3
+    .equ QUIT_LINES, 4
     .equ QUIT_COL, 11                   | the words; the heart stands two cells before them
     .equ QUIT_FIRST_ROW, 17             | below the keys
     .equ QUIT_ROW_STEP, 2
@@ -132,17 +135,30 @@ update_quit:
     tst.b %d2
     beq quit_leave                      | QUIT WITHOUT SAVING
     cmp.b #1, %d2
-    bne 5f
-    moveq #0, %d0                       | SAVE AND QUIT
+    beq 6f
+    cmp.b #2, %d2
+    beq quit_to_title                   | BACK TO TITLE
+    bsr quit_close                      | BACK TO GAME
+    bra 9f
+6:  moveq #0, %d0                       | SAVE AND QUIT
     move.b OFF_PROFILE(%a5), %d0
     bsr save_store_game
     bra quit_leave
-5:  bsr quit_close                      | BACK TO GAME
 9:  movem.l (%sp)+, %d0-%d2/%a0
     rts
 
 quit_leave:
     bsr exit_program_qf                 | (it does not come back)
+
+| BACK TO TITLE: for the game it is QUIT WITHOUT SAVING - nothing is written to ZELDA.SAV and this
+| sitting's progress is dropped - but the title screen comes back instead of the desktop. intro_start
+| reads INTRO.DAT again (a dungeon has used the buffer it goes into) and reads ZELDA.SAV, so the file
+| menu shows the slots as the disk has them; choosing one loads that game (filesel_play's save_load_game).
+quit_to_title:
+    clr.b OFF_HP_HALVES(%a5)            | the title is not a game: no low-life beep (music_update)
+    clr.b OFF_HP_FRAC(%a5)
+    movem.l (%sp)+, %d0-%d2/%a0         | what update_quit pushed, as its label 9: does: the title's own
+    bra intro_start                     | rts (music_event) is the rts update_quit's bsr waits for
 
 | The room again, as menu_close puts it back.
 quit_close:
@@ -155,7 +171,7 @@ quit_close:
     move.b #1, OFF_HUD_DIRTY(%a5)
     rts
 
-| The page: its lines, and for the question the three choices and the heart.
+| The page: its lines, and for the question the four choices and the heart.
 quit_draw:
     movem.l %d0-%d2/%a0, -(%sp)
     ltab quit_keys_page, %a0
@@ -305,5 +321,6 @@ quit_help_page:
 quit_text:
     .asciz "QUIT WITHOUT SAVING"
     .asciz "SAVE AND QUIT"
+    .asciz "BACK TO TITLE"
     .asciz "BACK TO GAME"
     .even

@@ -55,6 +55,11 @@ hardware.
   and put Link straight back at the start of the dungeon he died in, or of the
   overworld, and the death he just had was counted on the menu though it was not saved.
 
+- The Esc menu has a fourth line: **BACK TO TITLE** leaves the game as the last save has it
+  (nothing is written to `ZELDA.SAV`, what you did since is dropped) and puts the title screen
+  back instead of the desktop; from there Start gives the file menu with the characters as the
+  disk has them.
+
 As on the NES (not changed): Level 4's gels and like-likes never drop anything; a vire
 with one of its keese killed stays away; an armos frozen by the clock cannot be hit;
 the ladder does not work over the water at the white sword's screen.

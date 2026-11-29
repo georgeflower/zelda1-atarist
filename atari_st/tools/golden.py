@@ -139,6 +139,12 @@ SCENES: dict[str, list[str]] = {
     "quit_menu_inventory": ["--room", "0x77", "--vbls", "460", "--keys", "380:+tab,385:-tab,420:=EXIT_REQUESTED=1"],
     "quit_menu_dungeon": ["--uw", "0x73", "--level", "1", "--vbls", "400", "--keys", "380:=EXIT_REQUESTED=1"],
     "quit_menu_dungeon_back": ["--uw", "0x73", "--level", "1", "--vbls", "500", "--keys", "380:=EXIT_REQUESTED=1,430:=EXIT_REQUESTED=1"],
+    # BACK TO TITLE (quit.s quit_to_title): the title screen comes back, with INTRO.DAT read again over
+    # what the level buffer holds — in the dungeon variant that buffer holds Level 1's tables.
+    "quit_menu_title": ["--room", "0x77", "--vbls", "620", "--keys",
+                        "380:=EXIT_REQUESTED=1,410:+down,413:-down,420:+down,423:-down,440:+return,443:-return"],
+    "quit_menu_title_dungeon": ["--uw", "0x73", "--level", "1", "--vbls", "700", "--keys",
+                                "380:=EXIT_REQUESTED=1,410:+down,413:-down,420:+down,423:-down,440:+return,443:-return"],
     "ow_entrance_l2": ["--room", "0x3c", "--vbls", "420"],
     "uw1_start": ["--uw", "0x73", "--level", "1", "--vbls", "420"],
     "uw1_aquamentus": ["--uw", "0x35", "--level", "1", "--vbls", "420"],
