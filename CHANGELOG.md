@@ -3,6 +3,15 @@
 What changed between versions of the Atari ST port, for players. The author sets the
 version numbers; the newest is at the top.
 
+## 1.05
+
+- The data files are in a folder called DATA on the disk: only ZELDAST.PRG and
+  CONTROLS.TXT are left in the root. If you run the game from a hard disk with the files
+  of an older version, put INTRO.DAT and all the LEVEL*.DAT files in a folder DATA next
+  to ZELDAST.PRG. The save file ZELDA.SAV stays where it was, next to the program.
+- Building it: plain `make` now makes the floppy image and nothing else; `make dist` is
+  gone.
+
 ## 1.04
 
 From krs's second report (the 1.02 beta at 60 Hz on his 1040 STFM). Not yet tried on real
