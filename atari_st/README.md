@@ -88,6 +88,7 @@ from the repository root:
 
 ```sh
 make -C atari_st          # needs the ROM at ext/Original.nes, writes the floppy image atari_st/build/ZELDA.st
+make -C atari_st dist     # the disk's files in a folder, atari_st/build/dist (DATA inside), and zipped as atari_st/build/ZELDA.zip
 make -C atari_st check    # unit tests, manifest check, PRG header check, golden frames
 ```
 

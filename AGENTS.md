@@ -179,6 +179,7 @@ From `atari_st/` (inside WSL) or via `make -C atari_st` from the repo root:
 ```sh
 make            # everything, ending with the floppy image build/ZELDA.st (make disk): the PRG and CONTROLS.TXT, the .DAT files in DATA
 make all        # assets + assemble + link + PRG  -> build/ZELDAST.PRG (and the .DAT files in build/generated), no disk
+make dist       # all + the disk's files in a folder, build/dist (ZELDAST.PRG, CONTROLS.TXT, README.TXT, DATA/*.DAT), zipped as build/ZELDA.zip (the owner unpacks it on his ST)
 make check      # all + unit tests + asset verify + PRG header check
 make clean      # rm -rf build  (deletes scratch scripts in build/ too!)
 make NTSC=1     # a USA/Japan ROM at the NTSC NES's speed (see below)

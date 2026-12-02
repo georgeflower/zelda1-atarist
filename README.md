@@ -145,7 +145,7 @@ make -C atari_st
 hatari --tos /path/to/etos512us.img --machine st --memsize 1 --disk-a atari_st/build/ZELDA.st
 ```
 
-Open drive A on the desktop and double-click `ZELDAST.PRG`. The save file `ZELDA.SAV` is written next to it, on the disk. The same thing can be done from the Hatari menus (F12): set the TOS image, 1 MB of RAM (512 KB is enough too) and the disk in drive A. To run it from a hard disk or a GEMDOS drive folder instead, copy the disk's files over as they are: `ZELDAST.PRG` with the folder `DATA` beside it. On Windows give the paths in Windows form.
+Open drive A on the desktop and double-click `ZELDAST.PRG`. The save file `ZELDA.SAV` is written next to it, on the disk. The same thing can be done from the Hatari menus (F12): set the TOS image, 1 MB of RAM (512 KB is enough too) and the disk in drive A. To run it from a hard disk or a GEMDOS drive folder instead, copy the disk's files over as they are: `ZELDAST.PRG` with the folder `DATA` beside it. `make -C atari_st dist` puts those files in a folder ready to copy, `atari_st/build/dist`, and zips the same folder as `atari_st/build/ZELDA.zip`, to unpack on the ST (fetched over FTP, say) or anywhere else. On Windows give the paths in Windows form.
 
 `atari_st/README.md` has more on the tools, the test harness and how the build works inside. The `build.ps1` and `util.ps1` in the root belong to the original disassembly (they rebuild the NES ROM with ca65), not to the Atari ST port.
 

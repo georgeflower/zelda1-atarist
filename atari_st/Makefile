@@ -69,7 +69,7 @@ MUSIC_ROM := $(wildcard $(ROOT_DIR)/ext/Original.nes)
 MUSIC_PACKED := $(GENERATED_DIR)/music_bank.bin $(GENERATED_DIR)/music_drum_table.bin \
 	$(GENERATED_DIR)/music_ids.inc
 
-.PHONY: all assets check clean run screenshot golden-update disk
+.PHONY: all assets check clean run screenshot golden-update disk dist
 
 all: $(PRG)
 
@@ -109,7 +109,7 @@ $(MUSIC_PACKED) &: $(TOOLS_DIR)/music_pack.py $(TOOLS_DIR)/nes_music_rip.py $(MU
 SPEED_STAMP := $(BUILD_DIR)/speed.stamp
 # The disk (plain `make`) builds everything first, so `make NTSC=1` alone is enough; without NTSC=1 it rebuilds the PAL
 # version (music included) over an NTSC build. Say so before it happens.
-ifneq ($(filter disk,$(or $(MAKECMDGOALS),disk)),)
+ifneq ($(filter dist disk,$(or $(MAKECMDGOALS),disk)),)
 ifneq ($(NTSC),1)
 ifeq ($(shell cat $(SPEED_STAMP) 2>/dev/null),NTSC=1)
 $(warning The last build was NTSC=1: this one is the PAL version. For the NTSC one: make NTSC=1)
@@ -138,6 +138,18 @@ $(PRG): $(BIN) $(TOOLS_DIR)/make_prg.py
 
 # What `make` makes: a 720 KB floppy image with the game on it, for a real drive, a Gotek or an emulator. ZELDAST.PRG and
 # CONTROLS.TXT and README.TXT (what is on the disk, for players) in the root, the data files (INTRO.DAT and the 18 LEVEL*.DAT) in the folder DATA, where the game reads them.
+# `make dist`: the same files as the disk, in a folder to copy or archive (build/dist: ZELDAST.PRG, CONTROLS.TXT,
+# README.TXT, DATA/INTRO.DAT and the LEVEL*.DAT), and the same folder zipped (build/ZELDA.zip), to unpack on the ST.
+DIST_DIR := $(BUILD_DIR)/dist
+DIST_ZIP := $(BUILD_DIR)/ZELDA.zip
+dist: all
+	rm -rf $(DIST_DIR) $(DIST_ZIP)
+	mkdir -p $(DIST_DIR)/DATA
+	cp $(PRG) CONTROLS.TXT README.TXT $(DIST_DIR)/
+	cp $(addprefix $(GENERATED_DIR)/,$(DATA_FILES)) $(DIST_DIR)/DATA/
+	cd $(DIST_DIR) && $(PYTHON) -c "import os, zipfile; z = zipfile.ZipFile('../ZELDA.zip', 'w', zipfile.ZIP_DEFLATED); [z.write(os.path.join(d, f)) for d, _, fs in sorted(os.walk('.')) for f in sorted(fs)]; z.close()"
+	@echo "$(DIST_DIR) and $(DIST_ZIP) are ready"
+
 DISK := $(BUILD_DIR)/ZELDA.st
 disk: all
 	$(PYTHON) tools/make_disk.py $(DISK) $(PRG) CONTROLS.TXT README.TXT $(addprefix DATA/=$(GENERATED_DIR)/,$(DATA_FILES))
