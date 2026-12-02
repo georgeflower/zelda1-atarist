@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-a989a7751a10e1fcf49cd2d7960fcc5cc5705bbc2d0c9cdb499b556651f9721a
-=======
-5ef0052b59af21b5003b9a4a21f06d96a18f6e30e36ce067473628e3214c684d
->>>>>>> The Esc menu's fourth line, BACK TO TITLE: as QUIT WITHOUT SAVING for the game (nothing is written to ZELDA.SAV, this sitting's progress is dropped) but intro_start puts the title back instead of the desktop, which reads INTRO.DAT again over what the level buffer holds and reads ZELDA.SAV, so the file menu shows the slots as the disk has them; the tail bra pops what update_quit pushed (without it the basepage creeps a long a quit), HP_HALVES/HP_FRAC cleared so the title has no low-life beep; two golden scenes, the quit hashes recorded again, docs and changelog (1.04)
+9a3fc08ec49658c8f61b1323aeab7209681d4a6387024096cf444104913b2dbc
