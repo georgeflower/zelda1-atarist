@@ -119,6 +119,7 @@ link_clipped:
 | uw_render_next stops it.
     .equ SHUT_WAIT, 2           | frames of play before it shuts (UpdateDoors' first frame, plus one)
     .equ SHUT_AGAIN, 24         | frames shut before a cleared room's shutter opens again
+    .equ SHUT_REOPEN, 9         | frames of play before a cleared room's other shutters open (11 on the NES, with SHUT_WAIT)
 
 shut_tick:
     tst.b OFF_SHUT_PHASE(%a5)
@@ -158,27 +159,67 @@ shut_tick:
     move.b #1, OFF_SHUT_T(%a5)          | walk in of scroll_walk_due has him out of it already)
     bra 9f
 16: bclr %d2, OFF_UW_ENTER_MASK(%a5)
-    uwlea OPEN, %a0
-    btst %d2, 0(%a0, %d0.w)
-    beq 3f
-    bset %d2, OFF_SHUT_FORCE(%a5)       | a cleared room: shut for a moment, then open again
-    move.b #2, OFF_SHUT_PHASE(%a5)
-    move.b #SHUT_AGAIN, OFF_SHUT_T(%a5)
-    bra 4f
-3:  clr.b OFF_SHUT_PHASE(%a5)
-4:  sfx SMP_DOOR
-    bsr shut_redraw_r
-    bra 9f
-20: clr.b OFF_SHUT_FORCE(%a5)           | phase 2: open again
-    clr.b OFF_SHUT_PHASE(%a5)
     sfx SMP_DOOR
     bsr shut_redraw_r
+    moveq #SHUT_AGAIN, %d1
+    bra 7f
+8:  moveq #SHUT_REOPEN, %d1             | he came in by another door: the shutters were shut all along
+7:  clr.b OFF_SHUT_PHASE(%a5)
+    uwlea FLAGS, %a0
+    btst #0, 0(%a0, %d0.w)
+    beq 9f
+    move.b #2, OFF_SHUT_PHASE(%a5)      | a cleared room: they open again after a moment (shut_reopen)
+    move.b %d1, OFF_SHUT_T(%a5)
     bra 9f
-8:  clr.b OFF_SHUT_PHASE(%a5)
+20: clr.b OFF_SHUT_PHASE(%a5)           | phase 2 is over: uw_check_clear opens them (shut_reopen)
 9:  movem.l (%sp)+, %d0-%d3/%a0-%a1
 99: rts
 98: clr.b OFF_SHUT_PHASE(%a5)
     rts
+
+| uw_check_clear, every frame of play in a room already cleared (d0.w = the room, a0 = the room flags): its shutters,
+| shut on entering, open again as the ROM's CheckUnderworldSecrets triggers them - once shut_tick has had its moment
+| (SHUT_PHASE 0), and only for the triggers uw_check_clear opens them on: never in a room with no secret, a block room
+| (BlockPushComplete is the push of this visit: push it again) or a stairs block's, and in a money-or-life room once the
+| man or the stash is gone. Only the door sample plays (the secret tune was the room's first clearing).
+shut_reopen:
+    tst.b OFF_SHUT_PHASE(%a5)
+    bne 9f
+    movem.l %d1-%d3/%a1-%a2, -(%sp)
+    move.b OFF_ROOM_TRIGGER(%a5), %d1
+    beq 8f
+    cmp.b #TRIGGER_PUSH_BLOCK, %d1
+    beq 8f
+    cmp.b #TRIGGER_BLOCK_STAIRS, %d1
+    beq 8f
+    cmp.b #TRIGGER_MONEY_OR_LIFE, %d1
+    bne 1f
+    move.b 0(%a0, %d0.w), %d1
+    and.b #0x0c, %d1
+    beq 8f
+1:  lvtab ROOM_INDEX, %a1
+    moveq #0, %d2
+    move.b 0(%a1, %d0.w), %d2
+    cmpi.b #0xff, %d2
+    beq 8f
+    mulu.w #UW_DOOR_RECORD_BYTES, %d2
+    lvtab DOORS, %a1
+    adda.l %d2, %a1
+    uwlea OPEN, %a2
+    moveq #0, %d3
+    moveq #3, %d2
+2:  cmpi.b #DOOR_SHUTTER, 0(%a1, %d2.w)
+    bne 3f
+    bset %d2, 0(%a2, %d0.w)
+    bne 3f
+    moveq #1, %d3
+3:  dbra %d2, 2b
+    tst.w %d3
+    beq 8f
+    sfx SMP_DOOR
+    bsr shut_redraw_r
+8:  movem.l (%sp)+, %d1-%d3/%a1-%a2
+9:  rts
 
 | -------------------------------------------------------------------------------------------- the block's slide
 | The block slides a pixel a frame (UpdateBlock) and Link, still pushing, walks faster: the map already has the block

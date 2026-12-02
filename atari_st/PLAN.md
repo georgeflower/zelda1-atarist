@@ -27,6 +27,12 @@ money game's rupees (caves are double buffered now), RM-xx running into SHFT, an
 is emptied while the game runs). As the NES does it: an armos hurts Link while it wakes, and the zol's gels end a row lower.
 Still open: dungeon rooms with many monsters drop frames (W7 would help).
 
+From krs's third report (the 1.04 beta at 60 Hz), on `BETA` for 1.06: his own patches for the shutter that shut on top of Link
+(the ROM's 32-pixel walk in), RETRY going back to the file menu without saving, and BACK TO TITLE on the Esc menu; and,
+measured on the NES (jsnes): a cleared room's shutters are shut on every entry, by any door, and open a moment later; a block
+room's shutters shut again and its block must be pushed again; a like-like holding Link is not knocked back. Level 5's room
+`$65` is as on the NES: its shutter has no trigger, the way out is the bombable side walls, with the bomb the gibdo carries.
+
 | # | Wish | Thoughts |
 | --- | --- | --- |
 | W1 | Smoother ways in and out of caves, shops and dungeons | the original lets Link sink 16 pixels into the doorway over 64 frames (`UpdateMode10Stairs`, Link behind the scenery, so only seen over the black doorway), fades the screen out and in around dungeons and cellars (`FadeCycle`, mode 4 and 9) and lets Link climb back out; the port cuts straight across. The fade would also hide the floppy read behind LOADING. Needs a sprite draw that only paints over colour 0, and a palette fade (cheap) |

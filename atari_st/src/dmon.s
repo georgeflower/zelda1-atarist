@@ -643,6 +643,7 @@ vire_hops:
     farstub link_rim_f, link_rim
     farstub link_clipped_f, link_clipped
     farstub shut_tick_f, shut_tick
+    farstub shut_reopen_f, shut_reopen
     farstub owspec_whirl_ai_f, owspec_whirl_ai
     farstub boss_wizzrobe_frame_f, dmon_wizzrobe_frame
     farstub boss_manhandla_f, dmon_manhandla

@@ -85,6 +85,18 @@ WALK_IN_SHUT_L1 = f"250:=HP_HALVES=40,{QUIET},260:=LINK_X=0x20,260:=LINK_Y=0x8d,
 WALK_IN_OPEN_L1 = f"250:=HP_HALVES=40,{QUIET},260:=LINK_X=0x78,260:=LINK_Y=0xbd,261:+down,300:-down"        # $53 south into $63
 WALK_IN_SHUT_L2 = f"250:=HP_HALVES=40,{QUIET},260:=LINK_X=0x78,260:=LINK_Y=0x5d,261:+up,300:-up"            # $5e up into $4e
 
+# Shutters are never stored (SetDoorFlag leaves type 7 out): Link comes back into a cleared room ($52, among the last six,
+# its shutter once opened) by its top door, and the east shutter is shut, then opens a moment later; into the block room
+# $42 (pushed before) from $52, and its west shutter stays shut until the block is pushed again; and a like-like that holds
+# Link is not knocked back by his sword (Level 4, $32: slot 4 stays on him).
+CLEARED_52 = (f"250:=HP_HALVES=40,{QUIET},255:=UW_FLAGS.82=1,255:=UW_OPEN.82=1,255:=UW_FLAGS.66=1,255:=INV_KEYS=3,"
+              "255:=ROOM_HIST.5=0x52,260:=LINK_X=0x78,260:=LINK_Y=0xbd,261:+down,320:-down")
+BLOCK_42 = (f"250:=HP_HALVES=40,{QUIET},255:=UW_FLAGS.66=1,255:=UW_OPEN.66=6,255:=UW_OPEN.82=8,255:=ROOM_HIST.5=0x42,"
+            "260:=LINK_X=0x78,260:=LINK_Y=0x5d,261:+up,320:-up")
+LIKELIKE_HELD = ("250:=HP_HALVES=40," + ",".join(f"254:=ENEMY_ACTIVE.{n}=0" for n in (0, 1, 2, 3, 5)) +
+                 ",258:=LINK_X=0x78,258:=LINK_Y=0x8d,259:=ENEMY_X.4=0x78,259:=ENEMY_Y.4=0x8d,260:=LINK_EATEN=1,260:=EATER=4,"
+                 "265:+ctrl,268:-ctrl")
+
 DEATH = "260:=DYING=1"
 
 # A whole life in one run: register a character, play, die, choose RETRY and answer YES (filesel.s's confirm).
@@ -164,6 +176,10 @@ SCENES: dict[str, list[str]] = {
     "uw1_shut_walk_in": ["--uw", "0x53", "--level", "1", "--vbls", "356", "--keys", WALK_IN_SHUT_L1],
     "uw1_shut_walk_in_shut": ["--uw", "0x53", "--level", "1", "--vbls", "400", "--keys", WALK_IN_SHUT_L1],
     "uw1_open_walk_in": ["--uw", "0x53", "--level", "1", "--vbls", "350", "--keys", WALK_IN_OPEN_L1],
+    "uw1_cleared_shut": ["--uw", "0x42", "--level", "1", "--vbls", "365", "--keys", CLEARED_52],
+    "uw1_cleared_reopened": ["--uw", "0x42", "--level", "1", "--vbls", "400", "--keys", CLEARED_52],
+    "uw1_block_shut_again": ["--uw", "0x52", "--level", "1", "--vbls", "470", "--keys", BLOCK_42],
+    "uw4_likelike_held": ["--uw", "0x32", "--level", "4", "--vbls", "280", "--keys", LIKELIKE_HELD],
     "uw2_shut_walk_in": ["--uw", "0x5e", "--level", "2", "--vbls", "340", "--keys", WALK_IN_SHUT_L2],
     "uw2_shut_walk_in_shut": ["--uw", "0x5e", "--level", "2", "--vbls", "400", "--keys", WALK_IN_SHUT_L2],
     "uw2_start": ["--uw", "0x7d", "--level", "2", "--vbls", "420"],

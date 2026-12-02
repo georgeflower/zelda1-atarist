@@ -3,6 +3,27 @@
 What changed between versions of the Atari ST port, for players. The author sets the
 version numbers; the newest is at the top.
 
+## 1.06
+
+From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM).
+
+- Link walks the full 32 pixels into a room through a shutter (16 through an open or
+  locked door), as on the NES, so the shutter shuts behind him and not on top of him.
+- A cleared room's shutters are shut whenever Link comes in, by any door, and open again a
+  moment later, as on the NES. Before, they were only shut when he came in by one of them.
+- A room whose shutter opens with a push block shuts it again when Link comes back, and the
+  block has to be pushed again, as on the NES. Before, one push opened it for good.
+- A like-like that has swallowed Link is no longer knocked back by his sword (it jumped away
+  and back).
+- RETRY after a death goes back to the file menu without saving, as on the NES: the
+  character you pick there starts again from your last save. Before it loaded the save
+  and put Link straight back at the start of the dungeon he died in, or of the
+  overworld, and the death he just had was counted on the menu though it was not saved.
+- The Esc menu has a fourth line: BACK TO TITLE leaves the game as the last save has it
+  (nothing is written to ZELDA.SAV, what you did since is dropped) and puts the title screen
+  back instead of the desktop; from there Start gives the file menu with the characters as the
+  disk has them.
+
 ## 1.05
 
 - The data files are in a folder called DATA on the disk: only ZELDAST.PRG and
@@ -32,8 +53,6 @@ hardware.
   the side, as on the NES.
 - A dungeon shutter Link walks in through stands open until he is in the room and then
   shuts behind him. In a room already cleared it shuts and opens again, as the NES does.
-  He now walks the full 32 pixels in through a shutter (16 through an open or locked
-  door), as on the NES, so it shuts behind him and not on top of him.
 - A pushed block slides without jumping back to where it started for a moment, and Link
   stays behind it instead of walking into it.
 - The key a skeleton carries no longer lies on its own spot before the skeleton appears:
@@ -50,16 +69,6 @@ hardware.
   NES (2.4 seconds instead of 1.1; the American cartridge has the short one). The intro
   now takes as long as on the NES, so the title song plays the same stretch of its loop
   before it starts again.
-- RETRY after a death goes back to the file menu without saving, as on the NES: the
-  character you pick there starts again from your last save. Before it loaded the save
-  and put Link straight back at the start of the dungeon he died in, or of the
-  overworld, and the death he just had was counted on the menu though it was not saved.
-
-- The Esc menu has a fourth line: **BACK TO TITLE** leaves the game as the last save has it
-  (nothing is written to `ZELDA.SAV`, what you did since is dropped) and puts the title screen
-  back instead of the desktop; from there Start gives the file menu with the characters as the
-  disk has them.
-
 As on the NES (not changed): Level 4's gels and like-likes never drop anything; a vire
 with one of its keese killed stays away; an armos frozen by the clock cannot be hit;
 the ladder does not work over the water at the white sword's screen.

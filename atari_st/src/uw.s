@@ -231,6 +231,7 @@ uw_render_next:
     clr.b OFF_SHUT_FORCE(%a5)
     clr.b OFF_ROOM_LIT(%a5)             | and a room he lit is dark again
     bsr uw_respawn_check
+    bsr uw_shutters_shut                | and its shutters are shut, cleared or not (they open again by its trigger)
     | The door Link comes in through is the opposite one; E/W and S/N swap.
     move.b %d1, %d2
     and.b #5, %d2
@@ -349,9 +350,22 @@ uw_respawn_check:
     bclr #0, 0(%a2, %d0.w)
     lea OFF_UW_KILLS(%a5), %a0
     clr.b 0(%a0, %d0.w)
+    bsr uw_shutters_shut
+9:  movem.l (%sp)+, %d0-%d2/%a0-%a2
+    rts
+
+| d0.w = a room: its shutters are marked shut. The ROM never stores a shutter (SetDoorFlag leaves type 7 out, and
+| AddDoorFlagsToCurOpenedDoors rebuilds the open doors on every entry), so every visit finds them shut and the room's
+| trigger opens them again: a cleared room a moment after Link is in (shut_reopen, rim.s), a block room only when the
+| block is pushed again (krs: in $42 they used to stay open for good).
+uw_shutters_shut:
+    movem.l %d0-%d2/%a0-%a2, -(%sp)
+    andi.w #0x7f, %d0
     lvtab ROOM_INDEX, %a0
     moveq #0, %d2
     move.b 0(%a0, %d0.w), %d2
+    cmpi.b #0xff, %d2
+    beq 9f
     mulu.w #UW_DOOR_RECORD_BYTES, %d2
     lvtab DOORS, %a1
     adda.l %d2, %a1

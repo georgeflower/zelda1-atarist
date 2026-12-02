@@ -600,7 +600,11 @@ update_enemies:
     beq 2f                      | nor Ganon
     cmp.w #BEH_FIRE, %d0
     beq 2f                      | nor a fire that guards Zelda
-    bsr enemy_shove
+    tst.b OFF_LINK_EATEN(%a5)
+    beq 22f
+    cmp.b OFF_EATER(%a5), %d5
+    beq 2f                      | nor the like-like that holds Link (UpdateLikeLike's capture skips Obj_Shove)
+22: bsr enemy_shove
     bra 8f
 
 2:  tst.b OFF_INV_CLOCK(%a5)

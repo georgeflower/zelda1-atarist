@@ -2071,7 +2071,7 @@ uw_check_clear:
     move.b OFF_ROOM_ID(%a5), %d0
     uwlea FLAGS, %a0
     btst #0, 0(%a0, %d0.w)
-    bne 9f
+    bne 10f
     cmpi.b #TRIGGER_RINGLEADER, OFF_ROOM_TRIGGER(%a5)
     bne 0f
     tst.b OFF_ENEMY_COUNT(%a5)
@@ -2123,6 +2123,8 @@ uw_check_clear:
     sfx SFX_ITEM_APPEARS
 9:  movem.l (%sp)+, %d0-%d1/%a0-%a1
     rts
+10: bsr shut_reopen_f               | cleared: the shutters, shut on entering, open again (rim.s)
+    bra 9b
 
 | ---------------------------------------------------------------- push block
 | A room with a push block (attribute D bit 6) has one that gives way once the monsters are dead:
