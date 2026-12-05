@@ -616,6 +616,7 @@ filesel_begin:
     bsr intro_copy                      | the clean copy
     movea.l OFF_BG_NEXT(%a5), %a2
     bsr intro_copy                      | and the screen on show
+    bsr file_hint                       | the keys of this screen, on the bottom row (name.s)
 
     clr.b OFF_FILE_HEART_Y(%a5)
     lea OFF_FILE_BLK(%a5), %a0

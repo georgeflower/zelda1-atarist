@@ -13,6 +13,8 @@ From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM
   moment later, as on the NES. Before, they were only shut when he came in by one of them.
 - A room whose shutter opens with a push block shuts it again when Link comes back, and the
   block has to be pushed again, as on the NES. Before, one push opened it for good.
+- Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
+  so on), so a new player knows how to get past typing a name.
 - `make dist` is back: the game's files in a folder (with `DATA` inside) and as a zip, for
   copying to a hard disk or unpacking on the ST.
 - A like-like that has swallowed Link is no longer knocked back by his sword (it jumped away

@@ -154,3 +154,47 @@ file_key_tables:
     movem.l (%sp)+, %d0-%d2/%a0-%a2
     rts
 
+
+| The keys of the file menu's screen in OFF_FILE_SCREEN, on the bottom row of the clean copy (SCREEN_PTR) and of the screen
+| on show (BG_NEXT): the port's own line, not the ROM's (Manu got no further than his name). file_hints: per screen a column
+| and a string, in the order of the FILE_* numbers.
+    .equ FILE_HINT_ROW, 24
+file_hint:
+    movem.l %d0-%d2/%a0-%a1, -(%sp)
+    ltab file_hints, %a0
+    moveq #0, %d0
+    move.b OFF_FILE_SCREEN(%a5), %d0
+    bra 3f
+1:  addq.l #1, %a0                      | past the column
+2:  tst.b (%a0)+                        | and the string
+    bne 2b
+3:  dbra %d0, 1b
+    movea.l %a0, %a1
+    moveq #0, %d1
+    move.b (%a0)+, %d1
+    moveq #FILE_HINT_ROW, %d2
+    bsr text_draw                       | the clean copy
+    move.l OFF_SCREEN_PTR(%a5), %d0
+    move.l OFF_BG_NEXT(%a5), OFF_SCREEN_PTR(%a5)
+    move.l %d0, OFF_BG_NEXT(%a5)
+    movea.l %a1, %a0
+    moveq #0, %d1
+    move.b (%a0)+, %d1
+    bsr text_draw                       | the screen on show
+    move.l OFF_SCREEN_PTR(%a5), %d0
+    move.l OFF_BG_NEXT(%a5), OFF_SCREEN_PTR(%a5)
+    move.l %d0, OFF_BG_NEXT(%a5)
+    movem.l (%sp)+, %d0-%d2/%a0-%a1
+    rts
+
+    .section .rodata
+file_hints:
+    .byte 4                             | FILE_SELECT
+    .asciz "ARROWS, TAB MOVE   RETURN CHOOSE"
+    .byte 2                             | FILE_REGISTER
+    .asciz "TYPE A NAME   TAB NEXT   RETURN DONE"
+    .byte 8                             | FILE_ELIMINATE
+    .asciz "TAB NEXT   RETURN ERASE"
+    .byte 3                             | FILE_CONTINUE
+    .asciz "ARROWS MOVE   RETURN, FIRE CHOOSE"
+    .section .text
