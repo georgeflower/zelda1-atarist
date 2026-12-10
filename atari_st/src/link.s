@@ -44,9 +44,14 @@ link_update:
     bsr link_choose_dir_far
     bsr link_doorway_left_far   | on the floor again: out of the doorway (CheckDoorway, after the keys were read)
     move.b %d0, %d4             | d4 = the way the keys take him, 0 for none
-    beq 8f                      | nothing held: he stops where he is, part-way through a step or not (Walker_Move:
-                                | with no input the moving direction is 0; any key held finishes the step in ObjDir)
-    clr.b OFF_WARPED(%a5)
+    bne 10f
+    tst.b OFF_COMMIT(%a5)
+    beq 8f                      | nothing held on a grid line: he stands
+    move.b OFF_LINK_DIR(%a5), %d4   | nothing held part-way through a step: he finishes it (the port's own choice, the
+                                | owner's: Walker_Move stops him where he is, and the next key across his way then
+                                | walks him to a grid line first, which felt like a jerk or a lag; ending every walk
+                                | on the grid makes every turn a clean one, as the port did before 13 November 2026)
+10: clr.b OFF_WARPED(%a5)
     bsr link_turn_in_step_far
     | MoveObject: the quarter speed $60 is applied four times to an 8-bit fraction, added going right or down and
     | taken off going left or up, a carry or borrow being a pixel. A step ends on the grid line: once there, the rest

@@ -15,6 +15,9 @@ From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM
   block has to be pushed again, as on the NES. Before, one push opened it for good.
 - Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
   so on), so a new player knows how to get past typing a name.
+- Letting go of the stick or the keys part-way through a step, Link walks on to the next
+  square's edge, so the next turn is a clean one. On the NES he stops where he is and the
+  turn then pulls him back or on to the edge first, which felt like a jerk or a lag.
 - `make dist` is back: the game's files in a folder (with `DATA` inside) and as a zip, for
   copying to a hard disk or unpacking on the ST.
 - A like-like that has swallowed Link is no longer knocked back by his sword (it jumped away

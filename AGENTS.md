@@ -478,8 +478,11 @@ stays that of the display (50 updates a second) and only the picture runs at hal
 Where a value is listed it was read from the disassembly (file in `src/`).
 
 - **Movement**: Link moves in 8-px grid steps, decisions only on boundaries; collision
-  per `GetCollidableTile` (hotspot `$B` below the top); UW first unwalkable tile `$78`. With no key held he stops where he is, on the grid or
-  not (`Walker_Move` zeroes the direction; he used to walk on to the next grid line). In a dungeon he reaches X `$20` and Y `$5D`
+  per `GetCollidableTile` (hotspot `$B` below the top); UW first unwalkable tile `$78`. With no key held part-way through a step he walks on to the
+  next grid line in his facing direction and stops there (`link_update`; the owner's choice in December 2026: the ROM's `Walker_Move` stops him
+  where he is, and the next key across his way then walks him back to the line he left or on to the next one first, which felt like a jerk or a
+  lag; ending every walk on the grid makes every turn a clean one). A key across his way while he still holds the first one follows the ROM's
+  `Link_ModifyDirOnGridLine`. In a dungeon he reaches X `$20` and Y `$5D`
   (`UW_LINK_BOUND_LEFT`/`UP`); the monsters keep the ROM's `ObjectRoomBoundsUW` (`$21`, `$5E`). In a cave a turn onto the other axis off
   the grid first carries him to the nearest grid line (`cave_advance`), so a pixel beside the doorway no longer holds him in.
 - **Walking speed and turns** (`link_update`, `linkdir.s`): the ROM's `MoveObject` exactly: quarter speed `$60` applied four times a
