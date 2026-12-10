@@ -137,9 +137,9 @@ link_choose_dir:
     rts
 
 | Link_ModifyDirOnGridLine, part-way through a step (COMMIT pixels to the line ahead) with key d4.b held:
-| the opposite key turns him straight round, to walk back to the line he set out from; a key across the step,
-| before he is half-way, sends him back to that line too (ReverseDir), where he stops for the frame like at the
-| end of any step. Past half-way, or already walking back, he finishes the step first.
+| the opposite key turns him straight round, to walk back to the line he set out from; a key across the step lets
+| him finish it forward and turn on the line ahead (the ROM sends him back to the line he set out from while he is
+| not yet half-way, ReverseDir: the owner chose the port's old way, December 2026).
 link_turn_in_step:
     movem.l %d0-%d1, -(%sp)
     tst.b OFF_COMMIT(%a5)
@@ -153,18 +153,8 @@ link_turn_in_step:
     beq 1f
     cmp.b #(DIR_UP + DIR_DOWN), %d1
     beq 1f
-    tst.b OFF_LINK_BACK(%a5)    | across the step
-    bne 9f
-    cmp.b #4, OFF_COMMIT(%a5)
-    bls 9f                      | half-way or more
-    move.b %d0, %d1             | the opposite way: swap the axis' two bits
-    and.b #DIR_VERTICAL, %d1
-    beq 2f
-    eor.b #DIR_VERTICAL, %d0
-    bra 3f
-2:  eor.b #(DIR_RIGHT + DIR_LEFT), %d0
-3:  move.b %d0, OFF_LINK_DIR(%a5)
-    bra 4f
+    bra 9f                      | across the step: he always finishes it forward (the owner's choice; the ROM's
+                                | ReverseDir sends him back to the line he set out from before half-way, a jerk)
 1:  move.b %d4, OFF_LINK_DIR(%a5)   | straight round
     eori.b #1, OFF_LINK_BACK(%a5)
 4:  moveq #8, %d0

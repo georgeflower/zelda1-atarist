@@ -481,15 +481,15 @@ Where a value is listed it was read from the disassembly (file in `src/`).
   per `GetCollidableTile` (hotspot `$B` below the top); UW first unwalkable tile `$78`. With no key held part-way through a step he walks on to the
   next grid line in his facing direction and stops there (`link_update`; the owner's choice in December 2026: the ROM's `Walker_Move` stops him
   where he is, and the next key across his way then walks him back to the line he left or on to the next one first, which felt like a jerk or a
-  lag; ending every walk on the grid makes every turn a clean one). A key across his way while he still holds the first one follows the ROM's
-  `Link_ModifyDirOnGridLine`. In a dungeon he reaches X `$20` and Y `$5D`
+  lag; ending every walk on the grid makes every turn a clean one). A key across his way part-way through a step lets him finish it forward and
+  turn on the line ahead (`link_turn_in_step`; the ROM's `ReverseDir` sends him back before half-way: the owner's choice too). In a dungeon he reaches X `$20` and Y `$5D`
   (`UW_LINK_BOUND_LEFT`/`UP`); the monsters keep the ROM's `ObjectRoomBoundsUW` (`$21`, `$5E`). In a cave a turn onto the other axis off
   the grid first carries him to the nearest grid line (`cave_advance`), so a pixel beside the doorway no longer holds him in.
 - **Walking speed and turns** (`link_update`, `linkdir.s`): the ROM's `MoveObject` exactly: quarter speed `$60` applied four times a
   frame to an 8-bit fraction (added going right/down, taken off going left/up), a carry or borrow a pixel, and a step stops on its grid
   line for the rest of the frame, so he averages under 1.5 px a frame. Part-way through a step the opposite key turns him round at once
-  (`LINK_BACK`: walking back to the line he set out from, no stop there) and a key across it in the first half sends him back to that
-  line (`Link_ModifyDirOnGridLine`). Two keys at once follow `Link_ModifyDirAtGridPoint` (`link_choose_dir`): the open ones counted in
+  (`LINK_BACK`: walking back to the line he set out from, no stop there); a key across it lets him finish the step forward first (the
+  ROM sends him back to that line in the first half, `Link_ModifyDirOnGridLine`; the owner chose the port's old way, December 2026). Two keys at once follow `Link_ModifyDirAtGridPoint` (`link_choose_dir`): the open ones counted in
   the order right, left, down, up, the last wins; in a dungeon with both open he turns across his facing once, then goes straight on
   (`LINK_DIAG_STRAIGHT`), except in the side doors' columns and at the top door. Pushing against a shut door begins no step. Checked
   frame by frame against the NES with random keys (the bot's `walk` probe).
