@@ -23,7 +23,9 @@ save, quit  SAVING, SAVE AND
             Return)
 Help        This list, in the game
 
-In the file menu: Return starts,
+In the file menu (each screen shows
+its keys on the bottom line):
+Return starts,
 Tab moves to the next line, Control
 or Fire types the chosen letter.
 A name can also be typed on the

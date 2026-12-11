@@ -17,7 +17,7 @@ TOS `ZELDAST.PRG` that runs in Hatari (and should on real hardware): 320x200,
 
 Current scope: the whole overworld (128 screens) with its monsters, hidden spots, specials, caves and shops; all nine dungeons of the First Quest
 and all nine of the Second Quest, with their monsters and bosses, up to Ganon, Zelda's thanks and the credits; every item of the original's
-inventory; the title, the file menu, death, the continue question and saving to `ZELDA.SAV`. The PRG is about 300 KB and each dungeon's data is a file of its own
+inventory; the title, the file menu, death, the continue question and saving to `ZELDA.SAV`. The PRG is about 280 KB and each dungeon's data is a file of its own
 (`LEVEL<n>[Q].DAT`, packed, read and unpacked when Link goes in, see `loader.s`) and the title, story, credits and file menu data is `INTRO.DAT` (the same format, record 100); the game needs about 390 KB free after loading (a 520 STFM has about 407 KB), so it runs on a 512 KB machine such as the owner's 520 STFM. What is left is in `atari_st/PLAN.md`.
 
 The repository root also contains the original disassembly the port is built on
@@ -33,7 +33,7 @@ version he is working towards (ask which, if none is named). No `VERSION` file a
 
 ## 1.2 Workflow
 
-No pull requests. Work goes to the branch `BETA` and is pushed as soon as it is committed (the owner asked for that in November 2026: no need to wait for "push"); `master` follows when the owner says so. Disk images for play-testing are named `Z-###.st`, counting on from the last pull request number (Z-121 is the latest). Before an image goes out: unit tests, golden frames, a default build (section 4) and a play check. Commits end with the `Co-Authored-By` line only, with no session link. The ROM, TOS images and anything decoded from the ROM are never committed.
+No pull requests. Work goes to the branch `BETA` and is pushed as soon as it is committed (the owner asked for that in November 2026: no need to wait for "push"); `master` follows when the owner says so. Disk images for play-testing are named `Z-###.st`, counting on from the last pull request number (Z-130 is the latest). Before an image goes out: unit tests, golden frames, a default build (section 4) and a play check. Commits end with the `Co-Authored-By` line only, with no session link. The ROM, TOS images and anything decoded from the ROM are never committed.
 
 ## 2. References and links (provided by the project owner - treat as truth)
 
@@ -76,7 +76,7 @@ atari_st/                the port
   PLAN.md                what is left, plus the ROM data tables as an appendix
   src/*.s                68000 code (one assembly unit, main.s .includes the rest)
   tools/*.py             asset pipeline, PRG packer, Hatari screenshot harness
-  tests/*.py             unittest suites (about 200 tests); tests/golden/frames/<scene>.txt = golden frame hashes, one file per scene
+  tests/*.py             unittest suites (about 285 tests); tests/golden/frames/<scene>.txt = golden frame hashes, one file per scene
   music/                 the YM2149 digidrum player (ymplay.h); the songs are ripped from the ROM
   build/                 OUTPUT (gitignored): generated/, ZELDAST.PRG, scratch, shots/
 ```
@@ -236,13 +236,13 @@ of its own): a build without `ext/Original.nes` stops with a message, and `build
 `test_intro.py` (the title and story tables, from the ROM),
 `test_filesel.py` (the file menu's pictures, palette, glyphs, board),
 `test_music_player.py` (the packer, and `music.s` run on `machine68k` through `tests/music_harness.s`; needs the m68k binutils and `pip install machine68k`, the real-bank part also the ROM and `py65`),
-...). Run `python -m unittest discover -s atari_st\tests` (about 200 tests at the time of
+...). Run `python -m unittest discover -s atari_st\tests` (about 285 tests at the time of
 writing). They cover the asset pipeline and tables; the 68000 music player is the one piece of
 68000 code with unit tests. `test_actors.py` also holds the Makefile-vs-`build_assets.UW_LEVELS` check and the
 reach-check listing parser.
 
 ### Golden frames (`tools/golden.py`, `tests/golden/frames/`)
-Thirty-five fixed scenes (overworld start, the Level 2 entrance, Level 1 start and Aquamentus, Level 2 start, Dodongo,
+About 150 fixed scenes (among them overworld start, the Level 2 entrance, Level 1 start and Aquamentus, Level 2 start, Dodongo,
 Moldorm, traps, goriyas, old man, and Levels 3-8: a crowded room, a dark room, a rupee stash, Grumble, a dark crowd; Level 9: a Lanmola room, a Patra room, Ganon's room, Zelda's room and Zelda's thanks; Level 4's Zols, the ladder stopping on a two-square moat, the overworld ladder over a stream and on a lake; the title, the file menu (registering a character by typing its name, and a whole life played out to a death whose RETRY comes back to the player select) and the Tab screen) are run through `screenshot.py` (dev builds in `build/dev` via `--room`/`--uw`/`--level`) and
 the `FRAMEHASH` (SHA-256 of pixel indices plus palette) is compared with the stored one. **Hashes, not images**: the frames are
 Nintendo's artwork, so the tests keep no images. (Screenshots are not kept in the repository; the owner has a zip of the early ones.) Runs are deterministic. After a change that moves pixels on purpose: look at
@@ -949,7 +949,7 @@ inventory in the code (swords of three grades, bow and arrows, rod, potions, foo
 kill counters, knock-back and invincibility; the HUD with the A/B boxes and the Tab inventory screen; YM2149 music and effects; the
 M0 tooling (table dump, 16-bit reach check, golden frames).
 
-The First Quest is complete and played through to Zelda on an Atari 520 STFM with a joystick. What is left (details in `atari_st/PLAN.md`): more play of the Second Quest. The PRG (about 270 KB) plus the buffers needs about 390 KB free: a 520 STFM runs it, with about 17 KB to spare (packing the drum samples to 4 bits would give back about 21 KB). Scope decision: both quests in one build, files per dungeon. All tables are decoded from a user-supplied ROM; do not commit the ROM.
+The First Quest is complete and played through to Zelda on an Atari 520 STFM with a joystick. What is left (details in `atari_st/PLAN.md`): more play of the Second Quest. The PRG (about 280 KB) plus the buffers needs about 390 KB free: a 520 STFM runs it, with about 17 KB to spare (packing the drum samples to 4 bits would give back about 21 KB). Scope decision: both quests in one build, files per dungeon. All tables are decoded from a user-supplied ROM; do not commit the ROM.
 
 ## 15. Persistent notes also kept in the repo memory (VS Code agent memory)
 

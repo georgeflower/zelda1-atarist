@@ -5,24 +5,11 @@ version numbers; the newest is at the top.
 
 ## 1.06
 
-From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM).
+From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM), each checked
+against the NES:
 
 - Link walks the full 32 pixels into a room through a shutter (16 through an open or
   locked door), as on the NES, so the shutter shuts behind him and not on top of him.
-- A cleared room's shutters are shut whenever Link comes in, by any door, and open again a
-  moment later, as on the NES. Before, they were only shut when he came in by one of them.
-- A room whose shutter opens with a push block shuts it again when Link comes back, and the
-  block has to be pushed again, as on the NES. Before, one push opened it for good.
-- Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
-  so on), so a new player knows how to get past typing a name.
-- Link turns as he did before the November disks: let go part-way through a step and he
-  walks on to the next square's edge, and a turn part-way through a step always finishes
-  the step forward first. On the NES he stops where he is and a turn can pull him back a
-  few pixels, which felt like a jerk.
-- `make dist` is back: the game's files in a folder (with `DATA` inside) and as a zip, for
-  copying to a hard disk or unpacking on the ST.
-- A like-like that has swallowed Link is no longer knocked back by his sword (it jumped away
-  and back).
 - RETRY after a death goes back to the file menu without saving, as on the NES: the
   character you pick there starts again from your last save. Before it loaded the save
   and put Link straight back at the start of the dungeon he died in, or of the
@@ -31,6 +18,23 @@ From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM
   (nothing is written to ZELDA.SAV, what you did since is dropped) and puts the title screen
   back instead of the desktop; from there Start gives the file menu with the characters as the
   disk has them.
+- A cleared room's shutters are shut whenever Link comes in, by any door, and open again a
+  moment later, as on the NES. Before, they were only shut when he came in by one of them.
+- A room whose shutter opens with a push block shuts it again when Link comes back, and the
+  block has to be pushed again, as on the NES. Before, one push opened it for good.
+- A like-like that has swallowed Link is no longer knocked back by his sword (it jumped away
+  and back).
+
+Also:
+
+- Link turns as he did before the November disks: let go part-way through a step and he
+  walks on to the next square's edge, and a turn part-way through a step always finishes
+  the step forward first. On the NES he stops where he is and a turn can pull him back a
+  few pixels, which felt like a jerk.
+- Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
+  so on), so a new player knows how to get past typing a name.
+- `make dist` is back: the game's files in a folder (with `DATA` inside) and as a zip, for
+  copying to a hard disk or unpacking on the ST.
 
 ## 1.05
 
