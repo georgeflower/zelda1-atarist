@@ -29,13 +29,13 @@ money game's rupees (caves are double buffered now), RM-xx running into SHFT, an
 is emptied while the game runs). As the NES does it: an armos hurts Link while it wakes, and the zol's gels end a row lower.
 Still open: dungeon rooms with many monsters drop frames (W7 would help).
 
-From krs's third report (the 1.04 beta at 60 Hz), done for 1.06 (on `master` and `BETA`, disk Z-130): his own patches for the shutter that shut on top of Link
+From krs's third report (the 1.04 beta at 60 Hz), done on disks Z-128 to Z-130: his own patches for the shutter that shut on top of Link
 (the ROM's 32-pixel walk in), RETRY going back to the file menu without saving, and BACK TO TITLE on the Esc menu; and,
 measured on the NES (jsnes): a cleared room's shutters are shut on every entry, by any door, and open a moment later; a block
 room's shutters shut again and its block must be pushed again; a like-like holding Link is not knocked back. Level 5's room
 `$65` is as on the NES: its shutter has no trigger, the way out is the bombable side walls, with the bomb the gibdo carries.
 
-The author's own, also for 1.06: Link always finishes his 8-pixel step, when the keys are let go and when he turns part-way
+The author's own, on the same disks: Link always finishes his 8-pixel step, when the keys are let go and when he turns part-way
 through it (the NES stops him where he is, and a turn then pulls him back to the grid line first, which felt like a jerk); the
 key hints on the file menu's screens; `make dist` back, with a zip of the disk's files.
 

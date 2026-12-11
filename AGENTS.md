@@ -27,9 +27,10 @@ damage, tile id, table), read it from there rather than guessing.
 
 ## 1.1 Versions
 
-Göran sets the version numbers and tags releases himself; do not invent or bump one. `CHANGELOG.md` (repository root, from 1.02 on)
-lists what changed in each version he names, for players, in plain words, newest first: add what a change does for the player under the
-version he is working towards (ask which, if none is named). No `VERSION` file and no version line elsewhere in the docs; what is left is in `atari_st/PLAN.md`.
+Since Z-128 (December 2026) the version is the disk image's number: `CHANGELOG.md` (repository root, from 1.02 on) has a section per
+disk image (`## Z-130`), for players, in plain words, newest first; add what a change does for the player under the next disk's number
+(one more than the latest, section 1.2), and start that section when the first change for it lands. Before that the owner named versions
+1.02 to 1.05 himself; do not invent another scheme. No `VERSION` file and no version line elsewhere in the docs; what is left is in `atari_st/PLAN.md`.
 
 ## 1.2 Workflow
 

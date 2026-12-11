@@ -1,9 +1,22 @@
 # Changelog
 
-What changed between versions of the Atari ST port, for players. The author sets the
-version numbers; the newest is at the top.
+What changed between versions of the Atari ST port, for players, newest at the top. From Z-128 on
+a version is the number of the disk image it came out on (Z-###); before that the author named
+them 1.02 to 1.05.
 
-## 1.06
+## Z-130
+
+- Link turns as he did before the November disks: let go part-way through a step and he
+  walks on to the next square's edge, and a turn part-way through a step always finishes
+  the step forward first. On the NES he stops where he is and a turn can pull him back a
+  few pixels, which felt like a jerk.
+
+## Z-129
+
+- Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
+  so on), so a new player knows how to get past typing a name.
+
+## Z-128
 
 From krs's third report and his patches (the 1.04 beta at 60 Hz on his 1040 STFM), each checked
 against the NES:
@@ -27,12 +40,6 @@ against the NES:
 
 Also:
 
-- Link turns as he did before the November disks: let go part-way through a step and he
-  walks on to the next square's edge, and a turn part-way through a step always finishes
-  the step forward first. On the NES he stops where he is and a turn can pull him back a
-  few pixels, which felt like a jerk.
-- Each screen of the file menu shows its keys on the bottom line (TAB NEXT, RETURN DONE and
-  so on), so a new player knows how to get past typing a name.
 - `make dist` is back: the game's files in a folder (with `DATA` inside) and as a zip, for
   copying to a hard disk or unpacking on the ST.
 
