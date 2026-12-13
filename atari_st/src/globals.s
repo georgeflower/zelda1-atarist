@@ -559,6 +559,7 @@
     gvar WARP_LEVEL, 1          | where the doorway leads: 0 a cave, else the level (warp.s)
     gvar WARP_UG, 1             | Link went under by a black doorway, so he comes up through one (the ROM's UndergroundEntranceTile = $24)
     galign
+    gvar REDRAW_BUF, 5120        | redraw.s: Link's old and new lines of a scroll frame (32 lines of 160 bytes), or the old map while the doors are drawn again
     gvar KEY_TABLES, 8          | TOS' keyboard tables (Keytbl): scancode to character, without and with Shift, the machine's own layout
     gvar OLD_NVBLS, 2           | TOS' nvbls, put back on the way out (init_video empties the VBL queue)
     gvar IVP, 68                 | where each table of INTRO.DAT is while the buffer holds it (INTRO_TABLE_COUNT longs; ivtab, loader.s)

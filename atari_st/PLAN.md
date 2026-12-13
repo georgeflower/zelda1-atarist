@@ -7,7 +7,7 @@ Work in progress. Both quests are in. The `.PRG` is about 280 KB; the intro's da
 | # | What | Why |
 | --- | --- | --- |
 | 1 | More play of the Second Quest | the First Quest has been played through to Zelda on a 520 STFM; the Second Quest has had less play |
-| 2 | Free memory | about 17 KB is spare; packing the drum samples to 4 bits would give back about 21 KB, only if it is needed |
+| 2 | Free memory | about 12 KB is spare (5 KB went to the scroll's line buffer in Z-132); packing the drum samples to 4 bits would give back about 21 KB, only if it is needed |
 
 Done: a line of the keys on the bottom row of each file menu screen (select, register, eliminate, continue), for a player
 (Manu, November 2026) who got no further than his name.
@@ -47,7 +47,7 @@ key hints on the file menu's screens; `make dist` back, with a zip of the disk's
 | W4 | A three-button pad | a pad that sends three buttons to an ST (threads on atari-forum.com, t=41064 and t=40371). On an ST the extra buttons can only come in through port 0 (its fire button, and the mouse's right button, which is wired to port 1's fire): the game would read the button bits of port 0's packets (today it drops them all, because in Steem the mouse arrives there as joystick directions) and give them the sword and Space. Needs the pad's wiring from its maker, and a tester with one |
 | W6 | The Famicom Disk System's music and sounds (krs, November 2026; `feedback/2026-11-22-krs-60hz-beta.txt`) | the Famicom game's extra sound channel and its different tunes are not in the NES ROM the port reads; they would have to come from the disk image, and an STE could play them through its DMA sound. A separate build for the STE, and a tester with one: later, if at all |
 | W7 | The blitter (krs) | a blitter (Mega ST, STE, an STFM with one fitted) could draw and erase the sprites with masks in hardware and take most of the cost out of the busy dungeon rooms. Detect it at start (as TOS does) and keep the CPU routines as they are for the plain ST; `draw_sprite` and `erase_at` are the two places |
-| W5 | Overscan (krs agrees: at 60 Hz the picture is nearly full anyway) | full screen with the side borders opened needs exact timing on every line and leaves the game no time: no. The bottom border alone could give the NES's full 56-line status bar back, but only at 50 Hz, with three bigger screens (about 15 KB of the 17 KB spare) and border flicker when the interrupts come late: not now |
+| W5 | Overscan (krs agrees: at 60 Hz the picture is nearly full anyway) | full screen with the side borders opened needs exact timing on every line and leaves the game no time: no. The bottom border alone could give the NES's full 56-line status bar back, but only at 50 Hz, with three bigger screens (about 15 KB, more than the 12 KB spare) and border flicker when the interrupts come late: not now |
 
 ## Next
 

@@ -640,6 +640,8 @@ vire_hops:
     farstub boss_wizzrobe_f, dmon_wizzrobe
     farstub zol_hit_f, zol_hit
     farstub gel_split_f, gel_split
+    farstub scroll_frame_f, scroll_frame
+    farstub uw_redraw_doors_f, uw_redraw_doors
     farstub warp_frame_f, warp_frame
     farstub warp_play_f, warp_play
     farstub warp_clip_f, warp_clip

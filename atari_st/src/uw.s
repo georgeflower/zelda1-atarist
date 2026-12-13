@@ -934,7 +934,7 @@ uw_try_door:
 22: bsr uw_open_door_pair
     sfx SMP_DOOR                    | the door sample plays for keys and shutters
     move.b #1, OFF_HUD_DIRTY(%a5)
-    bsr uw_redraw_room
+    bsr uw_redraw_doors_f           | only the door's tiles (redraw.s)
     bra 8f
 
 13: moveq #2, %d4                   | a hole: he goes straight into the next room (TouchDoor)

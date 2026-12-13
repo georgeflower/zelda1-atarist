@@ -27,6 +27,7 @@
     farstub draw_sprite_bf, draw_sprite
     farstub music_play_bf, music_play
     farstub uw_redraw_room_bf, uw_redraw_room
+    farstub uw_redraw_doors_bf, uw_redraw_doors
     farstub take_item_bf, take_item
     farstub enemy_cell_blocked_bf, enemy_cell_blocked
     farstub block_link_clamp_r, block_link_clamp
@@ -3735,7 +3736,7 @@ block_land:
     moveq #0, %d0                   | the shutters open and the room is drawn once, with the block where it landed
     move.b OFF_ROOM_ID(%a5), %d0    | (block_keep): drawing it twice, first with the block back on its first square,
     bsr uw_open_shutters_bf         | took long enough on an ST that the screen showed that one for a dozen frames
-    bsr uw_redraw_room_bf
+    bsr uw_redraw_doors_bf
     bra 9f
 7:  sfx SFX_SECRET
     bsr block_render

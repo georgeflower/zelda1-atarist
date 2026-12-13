@@ -914,21 +914,18 @@ update_scroll:
     tst.b OFF_LINK_AUTOWALK(%a5)
     bne 3f                      | the world has come to rest: Link walks in
     addq.w #1, OFF_SCROLL_STEP(%a5)
-3:  move.w OFF_SCROLL_STEP(%a5), %d0
-    move.b OFF_SCROLL_DIR(%a5), %d1
+3:  move.b OFF_SCROLL_DIR(%a5), %d1
     and.b #DIR_VERTICAL, %d1
     bne 1f
-    bsr compose_horizontal
     move.w #SCROLL_STEPS_H, %d2
     bra 2f
-1:  bsr compose_vertical
-    move.w #SCROLL_STEPS_V, %d2
+1:  move.w #SCROLL_STEPS_V, %d2
 2:  tst.b OFF_LINK_AUTOWALK(%a5)
     bne 4f
     bsr scroll_link_position
     bra 5f
 4:  bsr scroll_walk_far
-5:  bsr draw_link
+5:  bsr scroll_frame_f          | the picture from the top down, Link's lines whole (redraw.s): he no longer flickers
     cmp.w OFF_SCROLL_STEP(%a5), %d2
     bhi 9f
     bsr scroll_walk_due_far     | d0.w = 1: in a dungeon he still walks in through the doorway

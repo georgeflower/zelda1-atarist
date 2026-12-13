@@ -6,7 +6,7 @@
 | draw_link has just set. Included after zol.s, at the end of the code.
 
     farstub link_rows_r, draw_sprite_rows
-    farstub shut_redraw_r, uw_redraw_room
+    farstub shut_redraw_r, uw_redraw_doors      | only the doorways' tiles (redraw.s): the whole room took frames
 
     .equ RIM_TOP_END, (PLAYFIELD_TOP + 16)                  | the first line below the top rim
     .equ RIM_BOTTOM, (PLAYFIELD_TOP + 176 - 16)              | the first line of the bottom rim

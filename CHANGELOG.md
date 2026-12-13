@@ -4,6 +4,13 @@ What changed between versions of the Atari ST port, for players, newest at the t
 a version is the number of the disk image it came out on (Z-###); before that the author named
 them 1.02 to 1.05.
 
+## Z-132
+
+- Link no longer flickers while the screen scrolls through a dungeon door, nor while he
+  walks in through the doorway afterwards.
+- No more hitch when Link walks into a room with shutters, or when a shutter, a locked door
+  or a bombed wall opens: only the doorway is drawn again, not the whole room.
+
 ## Z-131
 
 - Going into a cave or a dungeon by its black doorway is as on the NES: the music stops, the

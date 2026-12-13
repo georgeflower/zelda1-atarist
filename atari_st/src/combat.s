@@ -1497,7 +1497,7 @@ bomb_open_wall:
     move.w %d6, %d2
     bsr uw_open_door_pair
     sfx SFX_SECRET              | the wall blows open
-    bsr uw_redraw_room
+    bsr uw_redraw_doors_f
 9:  movem.l (%sp)+, %d0-%d6/%a0-%a2
     rts
 
@@ -2113,7 +2113,7 @@ uw_check_clear:
     bsr uw_open_shutters
     tst.w %d1
     beq 3f
-    bsr uw_redraw_room
+    bsr uw_redraw_doors_f
 3:  tst.b OFF_ROOM_UNSUPPORTED(%a5)
     bne 9f                      | monsters not ported yet: the room never counts as cleared
     bset #0, 0(%a0, %d0.w)
