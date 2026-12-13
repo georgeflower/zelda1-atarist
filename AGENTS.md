@@ -34,7 +34,7 @@ disk image (`## Z-130`), for players, in plain words, newest first; add what a c
 
 ## 1.2 Workflow
 
-No pull requests. Work goes to the branch `BETA` and is pushed as soon as it is committed (the owner asked for that in November 2026: no need to wait for "push"); `master` follows when the owner says so. Disk images for play-testing are named `Z-###.st`, counting on from the last pull request number (Z-130 is the latest). Before an image goes out: unit tests, golden frames, a default build (section 4) and a play check. Commits end with the `Co-Authored-By` line only, with no session link. The ROM, TOS images and anything decoded from the ROM are never committed.
+No pull requests. Work goes to the branch `BETA` and is pushed as soon as it is committed (the owner asked for that in November 2026: no need to wait for "push"); `master` follows when the owner says so. Disk images for play-testing are named `Z-###.st`, counting on from the last pull request number (Z-131 is the latest). Before an image goes out: unit tests, golden frames, a default build (section 4) and a play check. Commits end with the `Co-Authored-By` line only, with no session link. The ROM, TOS images and anything decoded from the ROM are never committed.
 
 ## 2. References and links (provided by the project owner - treat as truth)
 
