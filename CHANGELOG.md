@@ -4,6 +4,13 @@ What changed between versions of the Atari ST port, for players, newest at the t
 a version is the number of the disk image it came out on (Z-###); before that the author named
 them 1.02 to 1.05.
 
+## Z-131
+
+- Going into a cave or a dungeon by its black doorway is as on the NES: the music stops, the
+  stairs sound plays and Link sinks into the doorway, then the screen is black for half a
+  second while the new room is drawn. Coming out, he rises out of the doorway the same way.
+  Stairs still take him at once, as they do on the NES.
+
 ## Z-130
 
 - Link turns as he did before the November disks: let go part-way through a step and he

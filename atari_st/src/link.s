@@ -662,6 +662,7 @@ start_cave_entry:
 
 leave_cave:
     movem.l %d0-%d2, -(%sp)
+    bsr warp_out_f              | out through a black doorway: black while the overworld is drawn (warp.s)
     move.b OFF_CAVE_SOURCE_ROOM(%a5), OFF_ROOM_ID(%a5)
     moveq #0, %d2
     move.b OFF_ROOM_ID(%a5), %d2
@@ -676,6 +677,7 @@ leave_cave:
     move.b #MODE_PLAY, OFF_GAME_MODE(%a5)
     bsr enter_room_far
     bsr palette_sync            | the overworld's colours back at once
+    bsr warp_out_f              | (unless he comes up through a doorway: black again)
     movem.l (%sp)+, %d0-%d2
     rts
 

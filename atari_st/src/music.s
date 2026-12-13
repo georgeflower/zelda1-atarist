@@ -124,6 +124,8 @@ music_update:
     bne 9f                      | the event song is not over
     clr.b OFF_MUS_FORCED(%a5)
 1:  move.b #MUS_NONE, %d0
+    tst.b OFF_WARP_PHASE(%a5)
+    bne 3f                      | going under or coming up: silent (SetTargetMode's SilenceAllSound)
     cmp.b #MODE_CAVE, OFF_GAME_MODE(%a5)
     beq 3f
     tst.b OFF_MENU_CAVE(%a5)

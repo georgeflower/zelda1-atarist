@@ -553,6 +553,11 @@
     gvar SHUT_FORCE, 1          | shutters (bit per direction, as UW_OPEN) shown shut although the room is cleared
     gvar LOAD_PATH, 20          | the data file being read, DATA\ and its name (loader.s)
     gvar KEY_TYPED, 1           | the last key pressed (its scancode), for typing a name; whoever reads it clears it (filesel.s)
+    gvar WARP_PHASE, 1          | going underground or coming up through a black doorway (warp.s): 0 none, 1 sinking, 2 black going in, 3 black coming out, 4 rising
+    gvar WARP_T, 1              | frames into the sink or rise, or black frames left (warp.s)
+    gvar WARP_Y0, 1             | Link's Y on the doorway's square (warp.s)
+    gvar WARP_LEVEL, 1          | where the doorway leads: 0 a cave, else the level (warp.s)
+    gvar WARP_UG, 1             | Link went under by a black doorway, so he comes up through one (the ROM's UndergroundEntranceTile = $24)
     galign
     gvar KEY_TABLES, 8          | TOS' keyboard tables (Keytbl): scancode to character, without and with Shift, the machine's own layout
     gvar OLD_NVBLS, 2           | TOS' nvbls, put back on the way out (init_video empties the VBL queue)

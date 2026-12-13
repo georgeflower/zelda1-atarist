@@ -1039,6 +1039,7 @@ uw_warp_to_start:
 | Link walked off the edge of the level: back out to the overworld entrance.
 uw_leave_level:
     movem.l %d0-%d2, -(%sp)
+    bsr warp_out_f                  | out through a black doorway: the screen black while the overworld is drawn (warp.s)
     clr.b OFF_UW_PERSON(%a5)
     move.b #1, OFF_WARPED(%a5)
     clr.b OFF_LEVEL(%a5)
@@ -1062,6 +1063,7 @@ uw_leave_level:
     clr.b OFF_LINK_POS_FRAC(%a5)
     move.b #1, OFF_EXIT_GUARD(%a5)
     bsr enter_room_far
+    bsr warp_out_f
     movem.l (%sp)+, %d0-%d2
     rts
 
@@ -1264,6 +1266,7 @@ check_warps:
     bhs 8f
 1:  tst.b OFF_EXIT_GUARD(%a5)
     bne 9f                          | still standing where he stepped out
+    move.w %d0, %d3                 | the tile
 
     ltab room_attr_b, %a0
     moveq #0, %d1
@@ -1274,13 +1277,22 @@ check_warps:
     beq 9f                          | nothing behind this square
     cmp.w #0x40, %d0
     blo 5f
-    bsr start_cave_entry
-    bra 9f
+    moveq #0, %d0                   | a cave
+    bra 4f
 5:  lsr.w #2, %d0                   | the level number
     beq 9f
     cmp.w #LEVEL_COUNT, %d0
     bhi 9f                          | the other dungeons are not built yet
-    bsr uw_enter_level
+4:  clr.b OFF_WARP_UG(%a5)
+    cmp.w #CAVE_ENTRANCE_TILE, %d3
+    bne 3f
+    bsr warp_sink_f                 | a black doorway: he goes down into it first (warp.s); stairs take him at once
+    bra 9f
+3:  tst.b %d0
+    bne 2f
+    bsr start_cave_entry
+    bra 9f
+2:  bsr uw_enter_level
     bra 9f
 8:  btst #2, OFF_HELD_DIRS(%a5)
     bne 9f                          | stepped out facing down with Down still held: the stairs below

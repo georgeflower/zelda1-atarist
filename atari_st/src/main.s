@@ -358,7 +358,11 @@ main_loop:
     bra main_loop               | 60 Hz plays at the speed of 50: one update in six is left out, like the music's tick
 7:
     .endif
-    bsr frame_begin
+    tst.b OFF_WARP_PHASE(%a5)
+    beq.s 72f
+    bsr warp_frame_f            | the black frames of going under or coming up (warp.s): nothing else runs
+    bne main_loop
+72: bsr frame_begin
     .ifdef DEV_GOD                      | (speed tests only: Link cannot be hurt, as in src/autoplay.s)
     move.b #0x60, OFF_LINK_HURT(%a5)
     move.b #12, OFF_HP_HALVES(%a5)
@@ -831,7 +835,9 @@ update_play:
     bsr erase_enemies
     bsr erase_projectiles
     bsr erase_sprite
-5:  bsr menu_check_open_far
+5:  tst.b OFF_WARP_PHASE(%a5)
+    bne 7f                   | sinking into a doorway or rising out of one (warp.s)
+    bsr menu_check_open_far
     tst.b OFF_GAME_MODE(%a5)
     bne 4f                   | the inventory screen is up
     bsr sword_input
@@ -869,6 +875,19 @@ update_play:
     bsr draw_effects
     bsr boss_draw_f                     | Gleeok's body and necks
     bsr draw_sword
+    bra present_frame
+7:  bsr warp_play_f          | a step down or up; at the bottom the cave or the level is drawn
+    tst.b OFF_GAME_MODE(%a5)
+    bne dbl_end              | the cave
+    tst.b OFF_SKIP_DRAW(%a5)
+    bne 4b
+    bsr draw_items
+    bsr draw_bomb
+    bsr draw_enemies
+    bsr draw_projectiles
+    bsr draw_link_blink
+    bsr warp_clip_f          | only the lines of him over the doorway's square: he is behind the ground
+    bsr draw_effects
     bra present_frame
 
 
@@ -1048,6 +1067,7 @@ enemy_shove_snap_far:                   | last, so that it moves none of the stu
     .include "zol.s"
     .include "rim.s"
     .include "name.s"
+    .include "warp.s"
 
     | The anchor is this address plus a 32-bit link-time distance (a PC-relative relocation), so the routine may sit
     | anywhere. (It used to sit in the middle of the code with a 16-bit `lea room_palette(%pc)`, which limited the
