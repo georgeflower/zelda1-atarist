@@ -529,7 +529,7 @@ Where a value is listed it was read from the disassembly (file in `src/`).
   is set when it throws, and set again when it catches the boomerang: `$30`, `$50` or `$70` by a roll, as
   `CatchBoomerang` does); rope `UpdateRope` (timer `rand&$3F`, `enemy_face_unblocked` never ahead; rush
   only from a boundary); gel moves 1 px/frame and rests `$08/$18/$28/$38` frames at each square edge. Keese: `ControlKeeseFlight`
-  state machine (accelerate to `$C0`, chase/wander, slow, rest), fly over blocks, 8 dirs.
+  state machine (accelerate to `$C0`, chase/wander, slow, rest), fly over blocks, 8 dirs; the wings beat with the distance flown (`UpdateKeese`: bit 1 of `Flyer_ObjDistTraveled`, the port's `ENEMY_DIST`, counted a pixel at a time by `keese_ai`), so they slow down with the keese and stand still while it rests (they once beat with the frame counter).
 - **Damage/invincibility**: Link `ObjInvincibilityTimer` `$18` counted every 2nd frame =
   48 frames, shove 32 px, at once even part-way through a step (`link_update`: a shove across the step's axis becomes one opposite his facing, `Obj_Shove`; it used to wait for his next step); monsters `$10` = 32 frames, shove up to 64 px at 4 px/frame. The shove's last frame puts the monster back onto its lane (`enemy_shove_snap`: the last square boundary it passed); a monster left between squares would never look at the squares ahead and walked through walls and round the screen. Only the first shove frame checks the lane (as the ROM's `Obj_Shove` does); a shove across the lane that began on a boundary carries on, because stopping half way left the walker off its lane and out of the screen.
   Damage table `ObjTypeToDamagePoints` (`$80` = half heart, `$01` = one heart).

@@ -1756,6 +1756,8 @@ keese_ai:
     subq.w #1, %d3
 64: move.b %d2, OFF_ENEMY_X(%a5, %d5.w)
     move.b %d3, OFF_ENEMY_Y(%a5, %d5.w)
+    lea OFF_ENEMY_DIST(%a5), %a0                | a pixel flown (Flyer_ObjDistTraveled): its wings beat with it
+    addq.b #1, 0(%a0, %d5.w)
     bsr flyer_bound                             | a bound of the room turns it right round (BoundFlyer)
 99: movem.l (%sp)+, %d0-%d4/%a0-%a1
     rts

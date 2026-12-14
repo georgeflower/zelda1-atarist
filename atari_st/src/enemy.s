@@ -1145,8 +1145,9 @@ draw_enemies:
     tst.w %d1
     bmi 8f
     bra 19f
-37: move.w %d4, %d1             | keese: wings beat
-    lsr.w #2, %d1
+37: lea OFF_ENEMY_DIST(%a5), %a0  | keese: the wings beat as it flies, every second pixel (UpdateKeese),
+    move.b 0(%a0, %d3.w), %d1   | so they slow down with it and stop when it rests
+    lsr.b #1, %d1
     and.w #1, %d1
     bra 19f
 10: move.w %d4, %d6             | walker: walk frame

@@ -39,6 +39,11 @@ The author's own, on the same disks: Link always finishes his 8-pixel step, when
 through it (the NES stops him where he is, and a turn then pulls him back to the grid line first, which felt like a jerk); the
 key hints on the file menu's screens; `make dist` back, with a zip of the disk's files.
 
+On disks Z-131 to Z-134, as the NES does it: Link sinks into a cave's or a dungeon's black doorway with the stairs sound, the
+screen is black while the room is drawn, and he rises out of it on the way back; no flicker in a dungeon's door scroll and no
+Link drawn while the rooms slide (he comes back for the walk in, under the wall); shutters, key doors and bombed walls redraw
+only the doorway, so entering a shutter room no longer stalls; keese beat their wings with the distance they fly.
+
 | # | Wish | Thoughts |
 | --- | --- | --- |
 | W1 | Smoother ways in and out of caves, shops and dungeons | the original lets Link sink 16 pixels into the doorway over 64 frames (`UpdateMode10Stairs`, Link behind the scenery, so only seen over the black doorway), fades the screen out and in around dungeons and cellars (`FadeCycle`, mode 4 and 9) and lets Link climb back out; the port cuts straight across. The fade would also hide the floppy read behind LOADING. Needs a sprite draw that only paints over colour 0, and a palette fade (cheap) |

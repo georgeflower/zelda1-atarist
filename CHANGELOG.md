@@ -4,6 +4,12 @@ What changed between versions of the Atari ST port, for players, newest at the t
 a version is the number of the disk image it came out on (Z-###); before that the author named
 them 1.02 to 1.05.
 
+## Z-134
+
+- Keese beat their wings as fast as they fly, as on the NES: the wings slow down as a keese
+  slows down and stop when it rests. Before, they flapped at the same pace all the time,
+  even sitting still.
+
 ## Z-133
 
 - During the scroll from one dungeon room to the next, Link is no longer drawn over the
