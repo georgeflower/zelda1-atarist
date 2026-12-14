@@ -20,6 +20,18 @@
 | d0-d7/a0-a4 kept. Uses SCROLL_STEP and SCROLL_DIR as compose_horizontal/compose_vertical do.
 scroll_frame:
     movem.l %d0-%d7/%a0-%a4, -(%sp)
+    tst.b OFF_LEVEL(%a5)
+    beq 0f
+    tst.b OFF_LINK_AUTOWALK(%a5)
+    bne 0f
+    | A dungeon's scroll shows no Link at all (Link_EndMoveAndAnimateBetweenRooms returns at once when CurLevel is
+    | not 0); he comes back for the walk in through the doorway. Only the room, then.
+    moveq #0, %d0
+    move.w #PLAYFIELD_HEIGHT, %d1
+    bsr scroll_rows_screen
+    clr.b OFF_ERASE_VALID(%a5)          | nothing of him on the screen to clean up after
+    bra 9f
+0:
     | d6 .. d7-1: Link's lines in the playfield now (rows counted from its top; empty when he is off it)
     moveq #0, %d6
     move.b OFF_LINK_Y(%a5), %d6
@@ -87,8 +99,21 @@ scroll_frame:
     ble 5f
     move.l OFF_SCREEN_PTR(%a5), -(%sp)
     move.l %a4, OFF_SCREEN_PTR(%a5)
+    tst.b OFF_LEVEL(%a5)
+    bne 51f
     bsr draw_link_r                     | only his lines d6 .. d7-1 (link_clipped keeps him off the ribbon)
-    move.l (%sp)+, OFF_SCREEN_PTR(%a5)
+    bra 52f
+51: | A dungeon's walk in (the only time he is drawn in a dungeon's scroll): the outer 16 pixels hide him as they do
+    | in play (link_rim, which draw_link calls in MODE_PLAY), with the new room as the clean picture: BG_NEXT holds it
+    | until finish_scroll swaps the two.
+    move.b OFF_GAME_MODE(%a5), -(%sp)
+    move.l OFF_BG_CUR(%a5), -(%sp)
+    move.b #MODE_PLAY, OFF_GAME_MODE(%a5)
+    move.l OFF_BG_NEXT(%a5), OFF_BG_CUR(%a5)
+    bsr draw_link_r
+    move.l (%sp)+, OFF_BG_CUR(%a5)
+    move.b (%sp)+, OFF_GAME_MODE(%a5)
+52: move.l (%sp)+, OFF_SCREEN_PTR(%a5)
 5:  lea OFF_REDRAW_BUF(%a5), %a0        | onto the screen in one copy
     adda.l #PLAYFIELD_LEFT, %a0
     movea.l OFF_SCREEN_PTR(%a5), %a1

@@ -4,6 +4,12 @@ What changed between versions of the Atari ST port, for players, newest at the t
 a version is the number of the disk image it came out on (Z-###); before that the author named
 them 1.02 to 1.05.
 
+## Z-133
+
+- During the scroll from one dungeon room to the next, Link is no longer drawn over the
+  door frame: as on the NES, he is not shown while the rooms slide, and then comes out of
+  the doorway, the wall hiding him until he is through.
+
 ## Z-132
 
 - Link no longer flickers while the screen scrolls through a dungeon door, nor while he
