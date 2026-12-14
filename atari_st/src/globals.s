@@ -558,6 +558,10 @@
     gvar WARP_Y0, 1             | Link's Y on the doorway's square (warp.s)
     gvar WARP_LEVEL, 1          | where the doorway leads: 0 a cave, else the level (warp.s)
     gvar WARP_UG, 1             | Link went under by a black doorway, so he comes up through one (the ROM's UndergroundEntranceTile = $24)
+    gvar SPAWN_CYCLE, 1         | SpawnCycle: where in the spawn list the next room's monsters start (spawn.s)
+    gvar CHASE_OTHER, 1         | ChaseOtherTarget: 1 while the monsters do not chase Link (spawn.s)
+    gvar CHASE_LONG, 1          | ChaseLongTimer, in tenths of a second
+    gvar SPAWN_PEND, 11         | per monster: put down by a room's spawn, its first heading still to be chosen (InitWalker, spawn.s)
     galign
     gvar REDRAW_BUF, 5120        | redraw.s: Link's old and new lines of a scroll frame (32 lines of 160 bytes), or the old map while the doors are drawn again
     gvar KEY_TABLES, 8          | TOS' keyboard tables (Keytbl): scancode to character, without and with Shift, the machine's own layout

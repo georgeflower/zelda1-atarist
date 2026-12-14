@@ -9,6 +9,11 @@ them 1.02 to 1.05.
 - Keese beat their wings as fast as they fly, as on the NES: the wings slow down as a keese
   slows down and stop when it rests. Before, they flapped at the same pace all the time,
   even sitting still.
+- Monsters start where they do on the NES. The game goes on round its list of starting
+  spots from one screen to the next, instead of starting over every time, so the same
+  screen does not always put a monster in the same place (often right in front of Link).
+- Monsters no longer all make straight for Link: as on the NES, every so often they head
+  for somewhere else for a moment, and each one sets off the way the NES sends it.
 
 ## Z-133
 

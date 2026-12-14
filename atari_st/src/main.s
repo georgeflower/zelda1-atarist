@@ -1069,6 +1069,7 @@ enemy_shove_snap_far:                   | last, so that it moves none of the stu
     .include "name.s"
     .include "warp.s"
     .include "redraw.s"
+    .include "spawn.s"
 
     | The anchor is this address plus a 32-bit link-time distance (a PC-relative relocation), so the routine may sit
     | anywhere. (It used to sit in the middle of the code with a 16-bit `lea room_palette(%pc)`, which limited the
@@ -1115,6 +1116,9 @@ mon_mask:
     .incbin "mon_mask.bin"
 mon_cloud:
     .incbin "mon_cloud.bin"
+walker_types:                       | the NES monster types whose initialiser is (or ends in) InitWalker, a bit each (spawn.s)
+    .byte 0xfe, 0x9f, 0xfd, 0x00, 0x02, 0x3d, 0x01, 0x00
+    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .align 2
 mon_art:
     .incbin "mon_art.bin"

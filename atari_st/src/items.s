@@ -500,18 +500,6 @@ food_update:
     clr.b (OFF_ITEM_ACTIVE + FOOD_SLOT)(%a5)
 9:  rts
 
-| ChaseTarget: where the monsters that chase are heading, Link or the food.
-chase_target_update:
-    tst.b OFF_FOOD_TIMER(%a5)
-    beq 1f
-    cmpi.b #ITEM_FOOD_STATE, (OFF_ITEM_ACTIVE + FOOD_SLOT)(%a5)
-    bne 1f
-    move.b (OFF_ITEM_X + FOOD_SLOT)(%a5), OFF_CHASE_X(%a5)
-    move.b (OFF_ITEM_Y + FOOD_SLOT)(%a5), OFF_CHASE_Y(%a5)
-    rts
-1:  move.b OFF_LINK_X(%a5), OFF_CHASE_X(%a5)
-    move.b OFF_LINK_Y(%a5), OFF_CHASE_Y(%a5)
-    rts
 
 | Everything the items need once a frame.
 items_update:

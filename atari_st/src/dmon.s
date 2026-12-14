@@ -698,3 +698,6 @@ vire_hops:
     farstub block_draw_f, block_draw
     farstub boss_dig_init_f, dig_init
     farstub boss_dig_flute_f, dig_flute
+    farstub chase_target_update, chase_update   | ChaseTarget: Link, his mirror image, or the food (spawn.s)
+    farstub spawn_place_f, spawn_place
+    farstub spawn_dir_now_f, spawn_dir_now

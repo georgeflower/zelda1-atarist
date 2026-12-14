@@ -42,7 +42,8 @@ key hints on the file menu's screens; `make dist` back, with a zip of the disk's
 On disks Z-131 to Z-134, as the NES does it: Link sinks into a cave's or a dungeon's black doorway with the stairs sound, the
 screen is black while the room is drawn, and he rises out of it on the way back; no flicker in a dungeon's door scroll and no
 Link drawn while the rooms slide (he comes back for the walk in, under the wall); shutters, key doors and bombed walls redraw
-only the doorway, so entering a shutter room no longer stalls; keese beat their wings with the distance they fly.
+only the doorway, so entering a shutter room no longer stalls; keese beat their wings with the distance they fly; monsters start on the spots the NES picks (its SpawnCycle) and chase
+its chase target, which turns away from Link now and then.
 
 | # | Wish | Thoughts |
 | --- | --- | --- |

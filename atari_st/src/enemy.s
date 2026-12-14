@@ -120,84 +120,7 @@ spawn_from_record:
 spawn_counted:                  | d1 = how many
     tst.w %d1
     beq 9b
-
-    moveq #0, %d3
-    move.b OFF_LINK_DIR(%a5), %d3
-    bsr enemy_spawn_list_index
-    lea enemy_spawn_lists(%pc), %a0
-    mulu.w #9, %d0
-    adda.w %d0, %a0
-
-    moveq #0, %d4               | spawn spots tried
-    moveq #0, %d5               | monsters placed
-1:  cmp.w #72, %d4                | the list goes round and round until every monster has a safe spot
-    bhs 8f
-    cmp.w %d1, %d5
-    bhs 8f
-    moveq #0, %d0
-    moveq #0, %d0
-    move.w %d4, %d0
-    divu.w #9, %d0
-    swap %d0                        | spot = tries mod 9
-    move.b 0(%a0, %d0.w), %d0
-    addq.w #1, %d4
-    move.w %d0, %d6
-    lsl.w #4, %d6
-    and.w #0x00ff, %d6          | X
-    move.w %d0, %d7
-    and.w #0x00f0, %d7
-    or.w #0x000d, %d7           | Y
-
-    move.w %d6, %d2
-    move.w %d7, %d3
-    bsr enemy_square_blocked
-    tst.w %d0
-    bne 1b
-
-    moveq #0, %d0               | not on top of Link
-    move.b OFF_LINK_X(%a5), %d0
-    sub.w %d6, %d0
-    bpl 2f
-    neg.w %d0
-2:  cmp.w #0x22, %d0
-    bhs 3f
-    moveq #0, %d0
-    move.b OFF_LINK_Y(%a5), %d0
-    sub.w %d7, %d0
-    bpl 4f
-    neg.w %d0
-4:  cmp.w #0x22, %d0
-    blo 1b
-
-3:  move.b %d6, OFF_ENEMY_X(%a5, %d5.w)
-    move.b %d7, OFF_ENEMY_Y(%a5, %d5.w)
-    moveq #0, %d0
-    move.w %d5, %d0
-    cmp.w #8, %d0
-    blo 5f
-    moveq #7, %d0               | a count above eight (the worms, Patra) repeats the record's last monster
-5:  move.b 6(%a1, %d0.w), %d0   | monster index from the room record
-    move.b %d0, OFF_ENEMY_TYPE(%a5, %d5.w)
-    ltab mon_table, %a2
-    lsl.w #3, %d0
-    move.b 1(%a2, %d0.w), %d0
-    move.b %d0, OFF_ENEMY_HP(%a5, %d5.w)
-    move.b #1, OFF_ENEMY_ACTIVE(%a5, %d5.w)
-    move.b %d5, %d0
-    andi.b #3, %d0
-    moveq #1, %d2
-    lsl.b %d0, %d2
-    move.b %d2, OFF_ENEMY_DIR(%a5, %d5.w)
-    move.b %d5, %d0
-    addq.b #1, %d0
-    move.b %d0, OFF_ENEMY_COUNT(%a5)    | a boss that puts down more pieces needs this one counted
-    bsr enemy_init_special
-    bsr cloud_begin                 | a monster is put down in a spawn cloud (when the ROM's initialiser leaves one)
-    addq.w #1, %d5
-    bra 1b
-8:  cmp.b OFF_ENEMY_COUNT(%a5), %d5     | (the pieces a boss made are counted already)
-    bls 9b
-    move.b %d5, OFF_ENEMY_COUNT(%a5)
+    bsr spawn_place_f               | spawn.s
     bra 9b
 
 | ModifyObjCountByHistoryOW. d0 = the screen, a1 = its record. Returns d1.w = the number of monsters
@@ -328,11 +251,7 @@ edge_spawn_tick:
     lsl.w #3, %d0
     move.b 1(%a2, %d0.w), OFF_ENEMY_HP(%a5, %d5.w)
     move.b #1, OFF_ENEMY_ACTIVE(%a5, %d5.w)
-    move.b %d5, %d0
-    andi.b #3, %d0
-    moveq #1, %d2
-    lsl.b %d0, %d2
-    move.b %d2, OFF_ENEMY_DIR(%a5, %d5.w)
+    bsr spawn_dir_now_f             | its first heading (InitWalker, spawn.s)
     bsr enemy_init_special
     addq.b #1, OFF_EDGE_NEXT(%a5)
     subq.b #1, OFF_EDGE_PENDING(%a5)
@@ -1317,8 +1236,3 @@ step_patterns:
     .byte 0x92, 0xb5, 0xdb
     .align 2
 
-enemy_spawn_lists:
-    .byte 0x55, 0xb5, 0x78, 0x98, 0x7a, 0x9a, 0x6c, 0xac, 0x8d
-    .byte 0x82, 0x63, 0xa3, 0x75, 0x95, 0x77, 0x97, 0x5a, 0xba
-    .byte 0xa3, 0x75, 0xb5, 0x96, 0x87, 0x99, 0x7a, 0xba, 0xac
-    .byte 0x63, 0x55, 0x95, 0x76, 0x88, 0x79, 0x5a, 0x9a, 0x6c

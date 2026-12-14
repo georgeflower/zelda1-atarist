@@ -211,7 +211,7 @@ SCENES: dict[str, list[str]] = {
                          "250:=ENEMY_ACTIVE.3=0,250:=ENEMY_ACTIVE.4=0,250:=ENEMY_ACTIVE.5=0,250:=UW_FLAGS.26=1,250:=LINK_X=0x70,"
                          "252:+left,330:-left,345:=LINK_X=0xc8,346:+right,348:-right,352:+space,354:-space"],
     "uw2_statues": ["--uw", "0x4f", "--level", "2", "--vbls", "350"],
-    "uw9_lanmola": ["--uw", "0x11", "--level", "9", "--vbls", "420"],
+    "uw9_lanmola": ["--uw", "0x11", "--level", "9", "--vbls", "340"],  # later, the worms have worn the dev start's three hearts down
     "uw9_patra": ["--uw", "0x21", "--level", "9", "--vbls", "420"],
     "uw9_ganon": ["--uw", "0x42", "--level", "9", "--vbls", "420"],
     # The man at Level 9's door with all eight pieces in hand: he is gone and both doors are drawn open.
